@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,6 +11,9 @@ public class RouteBuilder
 
     public int PointCount => _waypoints.Count;
 
+    public event Action<Vector3> PointAdded;
+    public event Action RouteCleared;
+
     public void AddPoint(Vector3 worldPosition)
     {
         if(TryGetLastPoint(out Vector3 lastPoint))//есть последн€€ точка
@@ -21,11 +25,14 @@ public class RouteBuilder
         }
 
         _waypoints.Add(worldPosition);
+
+        PointAdded?.Invoke(worldPosition);
     }
 
     public void Clear()
     {
         _waypoints.Clear();
+        RouteCleared?.Invoke();
     }
 
     public IReadOnlyList<Vector3> CopyRoute()
