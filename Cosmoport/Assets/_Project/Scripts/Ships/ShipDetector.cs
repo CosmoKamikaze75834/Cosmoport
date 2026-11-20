@@ -5,10 +5,10 @@ using Zenject;
 //Проверяет попадание точки в области космолётов и выбирает ближайший из подходящих.
 public class ShipDetector : MonoBehaviour
 {
-    private List<ShipInteractionArea> _shipInteractionAreas;
+    private List<Ship> _ships;
     private ScreenToWorldConverter _converter;
 
-    public ShipInteractionArea Detect(Vector2 screenPosition)
+    public Ship Detect(Vector2 screenPosition)
     {
         if (_converter.TryGetWorldPosition(screenPosition, out Vector3 worldPosition) == false)
             return null;
@@ -16,19 +16,19 @@ public class ShipDetector : MonoBehaviour
         return FindClosestShip(worldPosition);
     }
 
-    private ShipInteractionArea FindClosestShip(Vector3 worldPosition)
+    private Ship FindClosestShip(Vector3 worldPosition)
     {
-        ShipInteractionArea closestShip = null;
+        Ship closestShip = null;
         float closestDistance = float.PositiveInfinity;
 
-        foreach (var area in _shipInteractionAreas)
+        foreach (var ship in _ships)
         {
-            float distance = CalculateDistance(worldPosition, area.Center);
+            float distance = CalculateDistance(worldPosition, ship.InteractionArea.Center);
 
-            if (distance > area.Radius || distance >= closestDistance)
+            if (distance > ship.InteractionArea.Radius || distance >= closestDistance)
                 continue;
 
-            closestShip = area;
+            closestShip = ship;
             closestDistance = distance;
         }
 
@@ -44,9 +44,9 @@ public class ShipDetector : MonoBehaviour
     }
 
     [Inject]
-    private void Construct(List<ShipInteractionArea> shipInteractionAreas, ScreenToWorldConverter converter)
+    private void Construct(List<Ship> ships, ScreenToWorldConverter converter)
     {
-        _shipInteractionAreas = shipInteractionAreas;
+        _ships = ships;
         _converter = converter;
     }
 }

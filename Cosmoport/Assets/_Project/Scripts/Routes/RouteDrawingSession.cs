@@ -11,15 +11,18 @@ public class RouteDrawingSession : IInitializable, IDisposable
     private readonly ShipDetector _shipDetector;
     private readonly RouteBuilder _routeBuilder;
     private readonly ScreenToWorldConverter _screenToWorldConverter;
+    private readonly RouteValidator _routeValidator;
 
-    private ShipInteractionArea _currentAreaShip;
+    private Ship _currentShip;
 
-    public RouteDrawingSession(IRouteInput routeInput, ShipDetector shipDetector, RouteBuilder routeBuilder, ScreenToWorldConverter screenToWorldConverter)
+    public RouteDrawingSession(IRouteInput routeInput, ShipDetector shipDetector, RouteBuilder routeBuilder, 
+        ScreenToWorldConverter screenToWorldConverter, RouteValidator routeValidator)
     {
         _routeInput = routeInput;
         _shipDetector = shipDetector;
         _routeBuilder = routeBuilder;
         _screenToWorldConverter = screenToWorldConverter;
+        _routeValidator = routeValidator;
     }
 
     public void Initialize()
@@ -38,28 +41,39 @@ public class RouteDrawingSession : IInitializable, IDisposable
 
     private void StartDrawing(Vector2 screenCoordinates)
     {
-        _currentAreaShip = _shipDetector.Detect(screenCoordinates);
+        _currentShip = _shipDetector.Detect(screenCoordinates);
 
-        if (_currentAreaShip == null)
+        if (_currentShip == null)
             return;
 
         _routeBuilder.Clear();
-        _routeBuilder.AddPoint(_currentAreaShip.Center);
+        _routeBuilder.AddPoint(_currentShip.InteractionArea.Center);
     }
 
     private void ContinueDrawing(Vector2 screenCoordinates)
     {
-        if (_currentAreaShip == null)
+        //выбран ли космолёт?
+        if (_currentShip == null)
             return;
 
-        //worldPosition - новая позиция указателя
-        if (_screenToWorldConverter.TryGetWorldPosition(screenCoordinates, out Vector3 worldPosition))
-            _routeBuilder.AddPoint(worldPosition);
+        //переводим экранные координаты в мировые
+        if (!_screenToWorldConverter.TryGetWorldPosition(screenCoordinates, out Vector3 worldPosition))
+            return;
+
+        //получаем последнию точку
+        if (!_routeBuilder.TryGetLastPoint(out Vector3 lastPoint))
+            return;
+
+        //проверяем доступен ли маргрут
+        if (!_routeValidator.IsValid(lastPoint, worldPosition, _currentShip))
+            return;
+
+        _routeBuilder.AddPoint(worldPosition);
     }
 
     private void FinishDrawing()
     {
-        if (_currentAreaShip == null)
+        if (_currentShip == null)
             return;
 
         if (_routeBuilder.PointCount < MinCountPoints)
@@ -76,6 +90,6 @@ public class RouteDrawingSession : IInitializable, IDisposable
     private void CompleteSession()
     {
         _routeBuilder.Clear();
-        _currentAreaShip = null;
+        _currentShip = null;
     }
 }
