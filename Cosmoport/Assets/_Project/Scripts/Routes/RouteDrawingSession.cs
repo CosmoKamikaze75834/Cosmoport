@@ -83,6 +83,7 @@ public class RouteDrawingSession : IInitializable, IDisposable
         }
 
         var route = _routeBuilder.CopyRoute();
+        _currentShip.ShipMovement.SetRoute(route);
 
         CompleteSession();
     }
