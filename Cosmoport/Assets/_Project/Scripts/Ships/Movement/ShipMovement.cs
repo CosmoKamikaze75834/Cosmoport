@@ -17,6 +17,7 @@ public class ShipMovement : MonoBehaviour
     private ShipMovingState _movingState;
 
     public event Action<ShipMovement, Vector3, int> RouteProgressed;
+    public event Action<ShipMovement> MovementCompleted;
 
     private void Awake()
     {
@@ -76,7 +77,11 @@ public class ShipMovement : MonoBehaviour
     private void OnMovementCompleted()
     {
         ChangeState(ShipStateType.Idle);
+
+        _movingState.ClearRoute();
         _route = null;
+
+        MovementCompleted?.Invoke(this);
     }
 
     private void OnRouteProgressed(Vector3 position, int targetPointIndex)

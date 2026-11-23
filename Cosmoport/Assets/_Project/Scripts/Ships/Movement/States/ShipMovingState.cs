@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class ShipMovingState : IShipState
 {
+    private const float MinDirectionMagnitude = 0.001f;
+
     private readonly Transform _shipTransform;
     private readonly float _movementSpeed;
     private readonly float _rotationSpeed;
@@ -44,7 +46,7 @@ public class ShipMovingState : IShipState
         Vector3 direction = targetPoint - _shipTransform.position;
         direction.y = 0f;
 
-        if (direction.sqrMagnitude > 0f)
+        if (direction.sqrMagnitude > MinDirectionMagnitude * MinDirectionMagnitude)
         {
             Quaternion targetRotation = Quaternion.LookRotation(direction);
 
@@ -69,5 +71,10 @@ public class ShipMovingState : IShipState
     public void Exit()
     {
 
+    }
+
+    public void ClearRoute()
+    {
+        _route = null;
     }
 }

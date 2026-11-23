@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
@@ -19,7 +20,10 @@ public class ShipRoutePresenter : MonoBehaviour
         foreach (ShipMovement shipMovement in _routeRenderers.Keys)
         {
             if (shipMovement != null)
+            {
                 shipMovement.RouteProgressed -= OnRouteProgressed;
+                shipMovement.MovementCompleted -= OnMovementCompleted;
+            }
         }
     }
 
@@ -31,6 +35,7 @@ public class ShipRoutePresenter : MonoBehaviour
         if (_routeRenderers.TryGetValue(shipMovement, out RouteRenderer oldRenderer))
         {
             shipMovement.RouteProgressed -= OnRouteProgressed;
+            shipMovement.MovementCompleted -= OnMovementCompleted;
             Destroy(oldRenderer.gameObject);
         }
 
@@ -40,6 +45,20 @@ public class ShipRoutePresenter : MonoBehaviour
         _routeRenderers[shipMovement] = routeRenderer;
 
         shipMovement.RouteProgressed += OnRouteProgressed;
+        shipMovement.MovementCompleted += OnMovementCompleted;
+    }
+
+    private void OnMovementCompleted(ShipMovement shipMovement)
+    {
+        if (!_routeRenderers.TryGetValue(shipMovement, out RouteRenderer routeRenderer))
+            return;
+
+        shipMovement.RouteProgressed -= OnRouteProgressed;
+        shipMovement.MovementCompleted -= OnMovementCompleted;
+
+        _routeRenderers.Remove(shipMovement);
+
+        Destroy(routeRenderer.gameObject);
     }
 
     private void OnRouteProgressed(ShipMovement shipMovement, Vector3 position, int targetPointIndex)
