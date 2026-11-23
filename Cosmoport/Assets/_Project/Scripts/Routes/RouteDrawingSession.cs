@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
 
@@ -12,10 +13,11 @@ public class RouteDrawingSession : IInitializable, IDisposable
     private readonly RouteBuilder _routeBuilder;
     private readonly ScreenToWorldConverter _screenToWorldConverter;
     private readonly RouteValidator _routeValidator;
+    private readonly RouteSmoother _routeSmoother = new RouteSmoother();
 
     private Ship _currentShip;
 
-    public RouteDrawingSession(IRouteInput routeInput, ShipDetector shipDetector, RouteBuilder routeBuilder, 
+    public RouteDrawingSession(IRouteInput routeInput, ShipDetector shipDetector, RouteBuilder routeBuilder,
         ScreenToWorldConverter screenToWorldConverter, RouteValidator routeValidator)
     {
         _routeInput = routeInput;
@@ -82,8 +84,20 @@ public class RouteDrawingSession : IInitializable, IDisposable
             return;
         }
 
-        var route = _routeBuilder.CopyRoute();
-        _currentShip.ShipMovement.SetRoute(route);
+        IReadOnlyList<Vector3> route = _routeBuilder.CopyRoute();
+
+        IReadOnlyList<Vector3> smoothedRoute = _routeSmoother.Smooth(route);
+
+        bool isSmoothedRouteValid = _routeValidator.IsRouteValid(smoothedRoute, _currentShip);
+
+        Debug.Log(
+            $"Сглаживание: {isSmoothedRouteValid}. " +
+            $"Исходных точек: {route.Count}. " +
+            $"После сглаживания: {smoothedRoute.Count}");
+
+        IReadOnlyList<Vector3> movementRoute = isSmoothedRouteValid ? smoothedRoute : route;
+
+        _currentShip.ShipMovement.SetRoute(movementRoute);
 
         CompleteSession();
     }
