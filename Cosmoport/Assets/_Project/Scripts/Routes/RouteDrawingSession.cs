@@ -90,11 +90,6 @@ public class RouteDrawingSession : IInitializable, IDisposable
 
         bool isSmoothedRouteValid = _routeValidator.IsRouteValid(smoothedRoute, _currentShip);
 
-        Debug.Log(
-            $"Сглаживание: {isSmoothedRouteValid}. " +
-            $"Исходных точек: {route.Count}. " +
-            $"После сглаживания: {smoothedRoute.Count}");
-
         IReadOnlyList<Vector3> movementRoute = isSmoothedRouteValid ? smoothedRoute : route;
 
         _currentShip.ShipMovement.SetRoute(movementRoute);

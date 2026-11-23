@@ -9,14 +9,20 @@ public class RoutePresenter : MonoBehaviour
 
     private void OnEnable()
     {
-        _routeBuilder.PointAdded += _routeRenderer.AddPoint;
-        _routeBuilder.RouteCleared += _routeRenderer.ClearRoute;
+        _routeBuilder.PointAdded += OnPointAdded;
     }
 
     private void OnDisable()
     {
-        _routeBuilder.PointAdded -= _routeRenderer.AddPoint;
-        _routeBuilder.RouteCleared -= _routeRenderer.ClearRoute;
+        _routeBuilder.PointAdded -= OnPointAdded;
+    }
+
+    private void OnPointAdded(Vector3 position)
+    {
+        if (_routeBuilder.PointCount == 1)
+            _routeRenderer.ClearRoute();
+
+        _routeRenderer.AddPoint(position);
     }
 
     [Inject]
