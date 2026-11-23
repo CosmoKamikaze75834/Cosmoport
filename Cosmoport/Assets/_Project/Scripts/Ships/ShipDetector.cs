@@ -23,6 +23,10 @@ public class ShipDetector : MonoBehaviour
 
         foreach (var ship in _ships)
         {
+
+            if (!ship.ShipMovement.CanReceiveRoute)
+                continue;
+
             float distance = CalculateDistance(worldPosition, ship.InteractionArea.Center);
 
             if (distance > ship.InteractionArea.Radius || distance >= closestDistance)

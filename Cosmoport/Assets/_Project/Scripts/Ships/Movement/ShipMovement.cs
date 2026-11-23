@@ -16,6 +16,8 @@ public class ShipMovement : MonoBehaviour
     private ShipRotationState _rotationState;
     private ShipMovingState _movingState;
 
+    public bool CanReceiveRoute => _state == _states[ShipStateType.Idle];
+
     public event Action<ShipMovement, Vector3, int> RouteProgressed;
     public event Action<ShipMovement> MovementCompleted;
 
