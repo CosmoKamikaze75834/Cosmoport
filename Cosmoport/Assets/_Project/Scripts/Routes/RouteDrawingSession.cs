@@ -17,6 +17,8 @@ public class RouteDrawingSession : IInitializable, IDisposable
 
     private Ship _currentShip;
 
+    public event Action<Ship, IReadOnlyList<Vector3>> RouteCompleted;
+
     public RouteDrawingSession(IRouteInput routeInput, ShipDetector shipDetector, RouteBuilder routeBuilder,
         ScreenToWorldConverter screenToWorldConverter, RouteValidator routeValidator)
     {
@@ -93,6 +95,8 @@ public class RouteDrawingSession : IInitializable, IDisposable
         IReadOnlyList<Vector3> movementRoute = isSmoothedRouteValid ? smoothedRoute : route;
 
         _currentShip.ShipMovement.SetRoute(movementRoute);
+
+        RouteCompleted?.Invoke(_currentShip, movementRoute);
 
         CompleteSession();
     }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
 
@@ -6,15 +7,18 @@ public class RoutePresenter : MonoBehaviour
     [SerializeField] private RouteRenderer _routeRenderer;
 
     private RouteBuilder _routeBuilder;
+    private RouteDrawingSession _routeDrawingSession;
 
     private void OnEnable()
     {
         _routeBuilder.PointAdded += OnPointAdded;
+        _routeDrawingSession.RouteCompleted += OnRouteCompleted;
     }
 
     private void OnDisable()
     {
         _routeBuilder.PointAdded -= OnPointAdded;
+        _routeDrawingSession.RouteCompleted -= OnRouteCompleted;
     }
 
     private void OnPointAdded(Vector3 position)
@@ -25,9 +29,15 @@ public class RoutePresenter : MonoBehaviour
         _routeRenderer.AddPoint(position);
     }
 
+    private void OnRouteCompleted(Ship ship, IReadOnlyList<Vector3> route)
+    {
+        _routeRenderer.ClearRoute();
+    }
+
     [Inject]
-    private void Construct(RouteBuilder routeBuilder)
+    private void Construct(RouteBuilder routeBuilder, RouteDrawingSession routeDrawingSession)
     {
         _routeBuilder = routeBuilder;
+        _routeDrawingSession = routeDrawingSession;
     }
 }

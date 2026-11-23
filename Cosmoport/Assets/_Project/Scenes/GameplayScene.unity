@@ -592,6 +592,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1685110510}
+  - {fileID: 1851771320}
   m_Father: {fileID: 1086669621}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &865721896
@@ -657,7 +658,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ad42f49715ce8147a0788c702121704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  VerticalOffset: 1.5
+  VerticalOffset: 0.1
 --- !u!120 &957584693
 LineRenderer:
   serializedVersion: 2
@@ -904,6 +905,7 @@ Transform:
   - {fileID: 1933758113}
   - {fileID: 813034157}
   - {fileID: 1451481107}
+  - {fileID: 1538797142}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1152857248
@@ -1279,6 +1281,64 @@ Transform:
   - {fileID: 345852110}
   m_Father: {fileID: 1086669621}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1538797141
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1538797142}
+  - component: {fileID: 1538797143}
+  - component: {fileID: 1538797144}
+  m_Layer: 0
+  m_Name: ShipRoutes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1538797142
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1538797141}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1086669621}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1538797143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1538797141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02d74f46f66062644a6eda65c2e763eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _routeLinePrefab: {fileID: 8978724832392061575, guid: 039ad32d7166aad468db1bd5777c159e, type: 3}
+--- !u!114 &1538797144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1538797141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9be7304c48c3f049abbafa7c8bd1943, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1662983888
 GameObject:
   m_ObjectHideFlags: 0
@@ -1359,6 +1419,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 355944920884327848, guid: 0724c16e59d8876499ef307179b4043d, type: 3}
   m_PrefabInstance: {fileID: 3034779255790547218}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1851771320 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 355944920884327848, guid: 0724c16e59d8876499ef307179b4043d, type: 3}
+  m_PrefabInstance: {fileID: 1875466677}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1855459752
 GameObject:
   m_ObjectHideFlags: 0
@@ -1438,6 +1503,71 @@ MonoBehaviour:
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
   m_ScrollDeltaPerTick: 6
+--- !u!1001 &1875466677
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 813034157}
+    m_Modifications:
+    - target: {fileID: 355944920884327848, guid: 0724c16e59d8876499ef307179b4043d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.79
+      objectReference: {fileID: 0}
+    - target: {fileID: 355944920884327848, guid: 0724c16e59d8876499ef307179b4043d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.71
+      objectReference: {fileID: 0}
+    - target: {fileID: 355944920884327848, guid: 0724c16e59d8876499ef307179b4043d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.34
+      objectReference: {fileID: 0}
+    - target: {fileID: 355944920884327848, guid: 0724c16e59d8876499ef307179b4043d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9950556
+      objectReference: {fileID: 0}
+    - target: {fileID: 355944920884327848, guid: 0724c16e59d8876499ef307179b4043d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.099319756
+      objectReference: {fileID: 0}
+    - target: {fileID: 355944920884327848, guid: 0724c16e59d8876499ef307179b4043d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 355944920884327848, guid: 0724c16e59d8876499ef307179b4043d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 355944920884327848, guid: 0724c16e59d8876499ef307179b4043d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 11.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 355944920884327848, guid: 0724c16e59d8876499ef307179b4043d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 355944920884327848, guid: 0724c16e59d8876499ef307179b4043d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3498619806422958423, guid: 0724c16e59d8876499ef307179b4043d, type: 3}
+      propertyPath: _movementSpeed
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3498619806422958423, guid: 0724c16e59d8876499ef307179b4043d, type: 3}
+      propertyPath: _rotationSpeed
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 5409464858220921167, guid: 0724c16e59d8876499ef307179b4043d, type: 3}
+      propertyPath: m_Name
+      value: Ship (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0724c16e59d8876499ef307179b4043d, type: 3}
 --- !u!1 &1933758111
 GameObject:
   m_ObjectHideFlags: 0

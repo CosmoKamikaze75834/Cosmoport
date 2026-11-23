@@ -1,18 +1,61 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Zenject;
 
+//получает информацию о движении космолёта и вызывает соответствующие методы RouteRenderer.
 public class ShipRoutePresenter : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    private RouteDrawingSession _routeDrawingSession;
+    private ShipRouteLineFactory _routeLineFactory;
+
+    //космолёт и его линия
+    private readonly Dictionary<ShipMovement, RouteRenderer> _routeRenderers = new Dictionary<ShipMovement, RouteRenderer>();
+
+    private void OnDestroy()
     {
-        
+        if (_routeDrawingSession != null)
+            _routeDrawingSession.RouteCompleted -= OnRouteCompleted;
+
+        foreach (ShipMovement shipMovement in _routeRenderers.Keys)
+        {
+            if (shipMovement != null)
+                shipMovement.RouteProgressed -= OnRouteProgressed;
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnRouteCompleted(Ship ship, IReadOnlyList<Vector3> route)
     {
-        
+        ShipMovement shipMovement = ship.ShipMovement;
+
+        //если космолёт уже естьв словаре
+        if (_routeRenderers.TryGetValue(shipMovement, out RouteRenderer oldRenderer))
+        {
+            shipMovement.RouteProgressed -= OnRouteProgressed;
+            Destroy(oldRenderer.gameObject);
+        }
+
+        RouteRenderer routeRenderer = _routeLineFactory.Create();
+        routeRenderer.ShowRoute(route);
+
+        _routeRenderers[shipMovement] = routeRenderer;
+
+        shipMovement.RouteProgressed += OnRouteProgressed;
+    }
+
+    private void OnRouteProgressed(ShipMovement shipMovement, Vector3 position, int targetPointIndex)
+    {
+        if (!_routeRenderers.TryGetValue(shipMovement, out RouteRenderer routeRenderer))
+            return;
+
+        routeRenderer.UpdateProgress(position, targetPointIndex);
+    }
+
+    [Inject]
+    private void Construct(RouteDrawingSession routeDrawingSession, ShipRouteLineFactory routeLineFactory)
+    {
+        _routeDrawingSession = routeDrawingSession;
+        _routeLineFactory = routeLineFactory;
+
+        _routeDrawingSession.RouteCompleted += OnRouteCompleted;
     }
 }

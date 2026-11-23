@@ -10,6 +10,7 @@ public class RouteRenderer : MonoBehaviour
     [SerializeField] private float VerticalOffset = 1f;
 
     private LineRenderer _lineRenderer;
+    private IReadOnlyList<Vector3> _route;
 
     private void Awake()
     {
@@ -18,6 +19,8 @@ public class RouteRenderer : MonoBehaviour
 
     public void ShowRoute(IReadOnlyList<Vector3> waypoints)
     {
+        _route = waypoints;
+
         _lineRenderer.positionCount = waypoints.Count;
 
         for (int i = 0; i < waypoints.Count; i++)
@@ -38,5 +41,28 @@ public class RouteRenderer : MonoBehaviour
     private Vector3 ApplyVerticalOffset(Vector3 position)
     {
         return position + Vector3.up * VerticalOffset;
+    }
+
+    public void UpdateProgress(Vector3 shipPosition, int targetPointIndex)
+    {
+        if (_route == null || targetPointIndex < 1 || targetPointIndex >= _route.Count)
+            return;
+
+        int remainingPoints = _route.Count - targetPointIndex;
+
+        _lineRenderer.positionCount = remainingPoints + 1;
+
+        Vector3 startPoint = _route[targetPointIndex];
+        startPoint.x = shipPosition.x;
+        startPoint.z = shipPosition.z;
+
+        _lineRenderer.SetPosition(0, ApplyVerticalOffset(startPoint));
+
+        for (int i = targetPointIndex; i < _route.Count; i++)
+        {
+            int rendererIndex = i - targetPointIndex + 1;
+
+            _lineRenderer.SetPosition(rendererIndex, ApplyVerticalOffset(_route[i]));
+        }
     }
 }

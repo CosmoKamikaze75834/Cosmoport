@@ -13,6 +13,7 @@ public class ShipMovingState : IShipState
     private int _targetPointIndex;//индекс точки к которой сейчас движется космолёт
 
     public event Action MovementCompleted;
+    public event Action<Vector3, int> RouteProgressed;
 
     public ShipMovingState(Transform shipTransform, float movementSpeed, float rotationSpeed)
     {
@@ -54,6 +55,7 @@ public class ShipMovingState : IShipState
         }
 
         _shipTransform.position = Vector3.MoveTowards(_shipTransform.position, targetPoint, _movementSpeed * Time.deltaTime);
+        RouteProgressed?.Invoke(_shipTransform.position, _targetPointIndex);
 
         if (_shipTransform.position == targetPoint)
         {

@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 //работа машин состояний
 public class ShipMovement : MonoBehaviour
 {
     [SerializeField] private float _rotationSpeed;
     [SerializeField] private float _movementSpeed;
-
 
     private readonly Dictionary<ShipStateType, IShipState> _states = new Dictionary<ShipStateType, IShipState>();
 
@@ -16,6 +16,7 @@ public class ShipMovement : MonoBehaviour
     private ShipRotationState _rotationState;
     private ShipMovingState _movingState;
 
+    public event Action<ShipMovement, Vector3, int> RouteProgressed;
 
     private void Awake()
     {
@@ -25,6 +26,7 @@ public class ShipMovement : MonoBehaviour
 
         _rotationState.RotationCompleted += OnRotationCompleted;
         _movingState.MovementCompleted += OnMovementCompleted;
+        _movingState.RouteProgressed += OnRouteProgressed;
 
         _states.Add(ShipStateType.Idle, shipIdleState);
         _states.Add(ShipStateType.Rotation, _rotationState);
@@ -37,6 +39,7 @@ public class ShipMovement : MonoBehaviour
     {
         _rotationState.RotationCompleted -= OnRotationCompleted;
         _movingState.MovementCompleted -= OnMovementCompleted;
+        _movingState.RouteProgressed -= OnRouteProgressed;
     }
 
     private void Update()
@@ -74,5 +77,10 @@ public class ShipMovement : MonoBehaviour
     {
         ChangeState(ShipStateType.Idle);
         _route = null;
+    }
+
+    private void OnRouteProgressed(Vector3 position, int targetPointIndex)
+    {
+        RouteProgressed?.Invoke(this, position, targetPointIndex);
     }
 }
