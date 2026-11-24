@@ -1,6 +1,5 @@
 using UnityEngine;
 
-//не допускать построение маршрута за пределами игрового поля
 
 [RequireComponent(typeof(BoxCollider))]
 public class MapBoundsValidator : MonoBehaviour, IRouteConstraint

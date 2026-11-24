@@ -1,6 +1,4 @@
-using UnityEngine;
-
-public class ShipIdleState : IShipState
+public class ShipIdleState : IState
 {
     public void Enter()
     {

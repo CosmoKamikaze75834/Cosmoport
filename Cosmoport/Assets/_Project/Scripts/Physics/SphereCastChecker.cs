@@ -1,19 +1,12 @@
 using UnityEngine;
 
-// Выполнение физической проверки между двумя точками
 public class SphereCastChecker : MonoBehaviour
 {
     [SerializeField] private LayerMask _layerMask;
 
-    //есть ли препятсиве?
-    //ignoredTransform - Корневой объект выбранного космолёта, коллайдеры которого необходимо игнорировать.
     public bool HasHit(Vector3 startPoint, Vector3 endPoint, float radius, Transform ignoredTransform)
     {
-        Vector3 displacement = endPoint - startPoint;
-        Vector3 direction = displacement.normalized;
-        float distance = displacement.magnitude;
-
-        if (distance <= Mathf.Epsilon)
+        if (!TryCalculateSegment(startPoint, endPoint, out Vector3 direction, out float distance))
             return false;
 
         RaycastHit[] hits = Physics.SphereCastAll(startPoint, radius, direction, distance, _layerMask, QueryTriggerInteraction.Ignore);
@@ -27,5 +20,15 @@ public class SphereCastChecker : MonoBehaviour
         }
 
         return false;
+    }
+
+    private bool TryCalculateSegment(Vector3 startPoint, Vector3 endPoint, out Vector3 direction, out float distance)
+    {
+        Vector3 displacement = endPoint - startPoint;
+
+        direction = displacement.normalized;
+        distance = displacement.magnitude;
+
+        return distance > Mathf.Epsilon;
     }
 }

@@ -4,6 +4,8 @@ using Zenject;
 
 public class RoutePresenter : MonoBehaviour
 {
+    private const int InitialPointCount = 1;
+
     [SerializeField] private RouteRenderer _routeRenderer;
 
     private RouteBuilder _routeBuilder;
@@ -23,7 +25,7 @@ public class RoutePresenter : MonoBehaviour
 
     private void OnPointAdded(Vector3 position)
     {
-        if (_routeBuilder.PointCount == 1)
+        if (_routeBuilder.PointCount == InitialPointCount)
             _routeRenderer.ClearRoute();
 
         _routeRenderer.AddPoint(position);

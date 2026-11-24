@@ -2,10 +2,11 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-//’ранит последовательность мировых точек, добавл€ет новые точки, очищает и предоставл€ет сформированный маршрут.
 public class RouteBuilder
 {
     private const float MinPointDistance = 0.1f;
+    private const int EmptyPointCount = 0;
+    private const int LastIndexOffset = 1;
 
     private readonly List<Vector3> _waypoints = new List<Vector3>();
 
@@ -16,16 +17,15 @@ public class RouteBuilder
 
     public void AddPoint(Vector3 worldPosition)
     {
-        if(TryGetLastPoint(out Vector3 lastPoint))//есть последн€€ точка
+        if (TryGetLastPoint(out Vector3 lastPoint))
         {
             float distance = Vector3.Distance(lastPoint, worldPosition);
 
-            if(distance < MinPointDistance)
+            if (distance < MinPointDistance)
                 return;
         }
 
         _waypoints.Add(worldPosition);
-
         PointAdded?.Invoke(worldPosition);
     }
 
@@ -42,13 +42,13 @@ public class RouteBuilder
 
     public bool TryGetLastPoint(out Vector3 lastPoint)
     {
-        if (_waypoints.Count == 0)
+        if (_waypoints.Count == EmptyPointCount)
         {
             lastPoint = Vector3.zero;
             return false;
         }
 
-        lastPoint = _waypoints[_waypoints.Count - 1];
+        lastPoint = _waypoints[_waypoints.Count - LastIndexOffset];
         return true;
     }
 }

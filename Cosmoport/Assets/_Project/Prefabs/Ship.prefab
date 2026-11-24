@@ -101,7 +101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 355944920884327848}
   - component: {fileID: 2002393272018946452}
-  - component: {fileID: 3498619806422958423}
+  - component: {fileID: 3016718897691934301}
   m_Layer: 7
   m_Name: Ship
   m_TagString: Untagged
@@ -141,8 +141,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _interactionArea: {fileID: 1157484347506175528}
   _collisionArea: {fileID: 5070211296158365484}
-  _shipMovement: {fileID: 3498619806422958423}
---- !u!114 &3498619806422958423
+  _shipMovement: {fileID: 3016718897691934301}
+--- !u!114 &3016718897691934301
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -151,10 +151,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 5409464858220921167}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8ae46b2613d70c74488a0d95e2ac8c7a, type: 3}
+  m_Script: {fileID: 11500000, guid: 27893e4685e9dc646ad2acb9bfe03518, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _rotationSpeed: 2
+  _rotationSpeed: 100
+  _movementSpeed: 50
 --- !u!1001 &4073090277726280902
 PrefabInstance:
   m_ObjectHideFlags: 0

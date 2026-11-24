@@ -8,16 +8,19 @@ public class GameplayInstaller : MonoInstaller
         Container.Bind<Ship>().FromComponentsInHierarchy().AsCached();
         Container.Bind<ScreenToWorldConverter>().FromComponentInHierarchy().AsSingle();
 
-        Container.Bind<ShipDetector>().FromComponentInHierarchy().AsSingle();
         Container.Bind<SphereCastChecker>().FromComponentInHierarchy().AsSingle();
         Container.Bind<ShipRouteLineFactory>().FromComponentInHierarchy().AsSingle();
 
         Container.Bind<RouteBuilder>().AsSingle();
         Container.Bind<RouteValidator>().AsSingle();
+        Container.Bind<RouteSmoother>().AsSingle();
+        Container.Bind<RouteProcessor>().AsSingle();
+        Container.Bind<ShipRouteRegistry>().AsSingle();
+        Container.Bind<ShipDetector>().AsSingle();
 
         Container.BindInterfacesAndSelfTo<RouteDrawingSession>().AsSingle();
 
         Container.Bind<IRouteConstraint>().To<MapBoundsValidator>().FromComponentInHierarchy().AsSingle();
-        Container.Bind<IRouteConstraint>().To<ObstacleValidator>().FromComponentInHierarchy().AsSingle();
+        Container.Bind<IRouteConstraint>().To<ObstacleValidator>().AsSingle();
     }
 }

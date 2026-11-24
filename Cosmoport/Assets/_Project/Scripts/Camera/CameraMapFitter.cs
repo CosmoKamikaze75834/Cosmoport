@@ -3,21 +3,11 @@ using UnityEngine;
 [RequireComponent(typeof(Camera))]
 public class CameraMapFitter : MonoBehaviour
 {
-    private const float MinPadding = 0f;
-    private const float DefaultPadding = 0.5f;
-
     private const float InvalidAspect = -1f;
     private const float MinAspect = 0f;
 
-    private const float InitialExtent = 0f;
-    private const float MapHeightOffset = 0f;
-
-    private const int NegativeCornerSign = -1;
-    private const int PositiveCornerSign = 1;
-    private const int CornerSignStep = 2;
-
     [SerializeField] private SpriteRenderer _map;
-    [SerializeField, Min(MinPadding)]private float _padding = DefaultPadding;
+    [SerializeField, Min(0)] private float _padding = 0.5f;
 
     private Camera _camera;
     private float _lastAspect = InvalidAspect;
@@ -31,8 +21,7 @@ public class CameraMapFitter : MonoBehaviour
     {
         float aspect = _camera.aspect;
 
-        if (aspect <= MinAspect ||
-            Mathf.Approximately(aspect, _lastAspect))
+        if (aspect <= MinAspect || Mathf.Approximately(aspect, _lastAspect))
             return;
 
         FitCamera();
@@ -41,44 +30,24 @@ public class CameraMapFitter : MonoBehaviour
 
     private void FitCamera()
     {
+        Vector2 halfExtents = CalculateRequiredViewExtents();
+
+        float sizeByWidth = (halfExtents.x + _padding) / _camera.aspect;
+        float sizeByHeight = halfExtents.y + _padding;
+
+        _camera.orthographicSize = Mathf.Max(sizeByWidth, sizeByHeight);
+    }
+
+    private Vector2 CalculateRequiredViewExtents()
+    {
         Bounds bounds = _map.bounds;
 
-        float halfWidth = InitialExtent;
-        float halfHeight = InitialExtent;
+        Vector3 cameraPosition = transform.position;
+        Vector3 mapCenter = bounds.center;
 
-        for (int x = NegativeCornerSign;
-             x <= PositiveCornerSign;
-             x += CornerSignStep)
-        {
-            for (int z = NegativeCornerSign;
-                 z <= PositiveCornerSign;
-                 z += CornerSignStep)
-            {
-                Vector3 corner = bounds.center + new Vector3(
-                    bounds.extents.x * x,
-                    MapHeightOffset,
-                    bounds.extents.z * z
-                );
+        float halfWidth = bounds.extents.x + Mathf.Abs(mapCenter.x - cameraPosition.x);
+        float halfHeight = bounds.extents.z + Mathf.Abs(mapCenter.z - cameraPosition.z);
 
-                Vector3 direction = corner - transform.position;
-
-                float horizontal = Mathf.Abs(
-                    Vector3.Dot(direction, transform.right));
-
-                float vertical = Mathf.Abs(
-                    Vector3.Dot(direction, transform.up));
-
-                halfWidth = Mathf.Max(halfWidth, horizontal);
-                halfHeight = Mathf.Max(halfHeight, vertical);
-            }
-        }
-
-        float sizeByWidth =
-            (halfWidth + _padding) / _camera.aspect;
-
-        float sizeByHeight = halfHeight + _padding;
-
-        _camera.orthographicSize =
-            Mathf.Max(sizeByWidth, sizeByHeight);
+        return new Vector2(halfWidth, halfHeight);
     }
 }

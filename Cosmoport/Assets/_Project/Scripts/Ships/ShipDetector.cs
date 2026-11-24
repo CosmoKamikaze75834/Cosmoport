@@ -2,11 +2,16 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
 
-//Проверяет попадание точки в области космолётов и выбирает ближайший из подходящих.
-public class ShipDetector : MonoBehaviour
+public class ShipDetector
 {
-    private List<Ship> _ships;
-    private ScreenToWorldConverter _converter;
+    private readonly List<Ship> _ships;
+    private readonly ScreenToWorldConverter _converter;
+
+    public ShipDetector(List<Ship> ships, ScreenToWorldConverter converter)
+    {
+        _ships = ships;
+        _converter = converter;
+    }
 
     public Ship Detect(Vector2 screenPosition)
     {
@@ -23,7 +28,6 @@ public class ShipDetector : MonoBehaviour
 
         foreach (var ship in _ships)
         {
-
             if (!ship.ShipMovement.CanReceiveRoute)
                 continue;
 
@@ -44,13 +48,6 @@ public class ShipDetector : MonoBehaviour
         Vector3 offset = position - center;
         Vector2 planarOffset = new Vector2(offset.x, offset.z);
 
-        return planarOffset.magnitude;
-    }
-
-    [Inject]
-    private void Construct(List<Ship> ships, ScreenToWorldConverter converter)
-    {
-        _ships = ships;
-        _converter = converter;
+        return planarOffset.sqrMagnitude;
     }
 }

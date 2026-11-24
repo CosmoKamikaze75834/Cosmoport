@@ -1,46 +1,42 @@
 using System;
 using UnityEngine;
 
-public class ShipRotationState : IShipState
+public class ShipRotationState : IState
 {
-    private const float RotationThreshold = 0.1f;//допустимая угловая погрешность
+    private const float RotationThreshold = 0.1f;
 
     private readonly Transform _shipTransform;
-    private readonly float _speed;
+    private readonly ShipRotator _shipRotator;
 
-    private Vector3 _direction;//куда нужно направить космолёт
-    private Quaternion _targetRotation;//вращение которого должен достич космолёт
+    private Vector3 _direction;
+    private Quaternion _targetRotation;
 
     public event Action RotationCompleted;
 
-    public ShipRotationState(Transform shipTransform, float speed)
+    public ShipRotationState(Transform shipTransform, ShipRotator shipRotator)
     {
         _shipTransform = shipTransform;
-        _speed = speed;
+        _shipRotator = shipRotator;
     }
 
-    //подготовка к повороту
     public void Enter()
     {
-        _targetRotation = Quaternion.LookRotation(_direction);
+        _shipRotator.TryCalculateTargetRotation(_direction, out _targetRotation);
     }
 
-    //Плавный поворот и проверка его завершения.
     public void Update()
     {
-        _shipTransform.rotation = Quaternion.RotateTowards(_shipTransform.rotation, _targetRotation, _speed * Time.deltaTime);
+        _shipRotator.RotateTowards(_targetRotation);
 
-        float angle = Quaternion.Angle(_shipTransform.rotation, _targetRotation);//насколько ещё нужно повернуть космолёт
+        float angle = Quaternion.Angle(_shipTransform.rotation, _targetRotation);
 
         if (angle <= RotationThreshold)
         {
-            // Вращение считаем завершённым
             _shipTransform.rotation = _targetRotation;
             RotationCompleted?.Invoke();
         }
     }
 
-    //Завершение работы состояния.
     public void Exit()
     {
 

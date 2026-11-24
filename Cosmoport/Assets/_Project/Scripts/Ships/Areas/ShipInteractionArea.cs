@@ -2,11 +2,8 @@ using UnityEngine;
 
 public class ShipInteractionArea : MonoBehaviour
 {
-    private const float MinRadius = 0f;
-    private const float DefaultRadius = 1f;
-
     [SerializeField] private Transform _pivot;
-    [SerializeField, Min(MinRadius)] private float _radius = DefaultRadius;
+    [SerializeField, Min(0)] private float _radius = 1;
 
     public Vector3 Center => _pivot.position;
     public float Radius => _radius;

@@ -12,7 +12,7 @@ public class ScreenToWorldConverter : MonoBehaviour
 
         if (_plane.Raycast(ray, out float enter) == false)
         {
-            worldPosition = default;
+            worldPosition = Vector3.zero;
             return false;
         }
 

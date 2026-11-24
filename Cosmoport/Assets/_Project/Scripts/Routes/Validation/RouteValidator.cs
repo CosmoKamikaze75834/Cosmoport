@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
 
-//координатор проверок
 public class RouteValidator
 {
     private const int MinRoutePoints = 2;
@@ -21,7 +20,7 @@ public class RouteValidator
         foreach (var constraint in _constraints)
         {
             if (!constraint.IsValid(lastPointRoute, newPoint, ship))
-                return false;//если препятсиве отклоняем маршрут
+                return false;
         }
 
         return true;

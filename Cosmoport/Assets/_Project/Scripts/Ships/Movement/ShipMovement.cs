@@ -1,41 +1,42 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
 
-//работа машин состояний
 public class ShipMovement : MonoBehaviour
 {
+    private const int MinRoutePoints = 2;
+    private const int FirstPointIndex = 0;
+    private const int SecondPointIndex = 1;
+
     [SerializeField] private float _rotationSpeed;
     [SerializeField] private float _movementSpeed;
 
-    private readonly Dictionary<ShipStateType, IShipState> _states = new Dictionary<ShipStateType, IShipState>();
+    private readonly StateMachine<ShipStateType> _stateMachine = new StateMachine<ShipStateType>();
 
-    private IShipState _state;
-    private IReadOnlyList<Vector3> _route;
     private ShipRotationState _rotationState;
     private ShipMovingState _movingState;
 
-    public bool CanReceiveRoute => _state == _states[ShipStateType.Idle];
+    public bool CanReceiveRoute => _stateMachine.IsCurrentState(ShipStateType.Idle);
 
     public event Action<ShipMovement, Vector3, int> RouteProgressed;
     public event Action<ShipMovement> MovementCompleted;
 
     private void Awake()
     {
-        _rotationState = new ShipRotationState(transform, _rotationSpeed);
-        ShipIdleState shipIdleState = new ShipIdleState();
-        _movingState = new ShipMovingState(transform, _movementSpeed, _rotationSpeed);
+        ShipRotator shipRotator = new ShipRotator(transform, _rotationSpeed);
+
+        _rotationState = new ShipRotationState(transform, shipRotator);
+        _movingState = new ShipMovingState(transform, _movementSpeed, shipRotator);
+
+        _stateMachine.AddState(ShipStateType.Idle, new ShipIdleState());
+        _stateMachine.AddState(ShipStateType.Rotation, _rotationState);
+        _stateMachine.AddState(ShipStateType.Moving, _movingState);
 
         _rotationState.RotationCompleted += OnRotationCompleted;
         _movingState.MovementCompleted += OnMovementCompleted;
         _movingState.RouteProgressed += OnRouteProgressed;
 
-        _states.Add(ShipStateType.Idle, shipIdleState);
-        _states.Add(ShipStateType.Rotation, _rotationState);
-        _states.Add(ShipStateType.Moving, _movingState);
-
-        ChangeState(ShipStateType.Idle);
+        _stateMachine.ChangeState(ShipStateType.Idle);
     }
 
     private void OnDestroy()
@@ -47,41 +48,36 @@ public class ShipMovement : MonoBehaviour
 
     private void Update()
     {
-        _state?.Update();
-    }
-
-    //переключение состояний
-    public void ChangeState(ShipStateType stateType)
-    {
-        _state?.Exit();//завершаем тек. состояние
-
-        _state = _states[stateType];//получаем новое состояние
-
-        _state.Enter();//запускаем новое состояние
+        _stateMachine.Update();
     }
 
     public void SetRoute(IReadOnlyList<Vector3> route)
     {
-        _route = route;
-        _movingState.SetRoute(_route);
+        if (route == null)
+            throw new ArgumentNullException(nameof(route));
 
-        Vector3 direction = (_route[1] - _route[0]).normalized;
+        if (route.Count < MinRoutePoints)
+            throw new ArgumentException(nameof(route));
+
+        _movingState.SetRoute(route);
+
+        Vector3 direction = route[SecondPointIndex] - route[FirstPointIndex];
 
         _rotationState.SetDirection(direction);
-        ChangeState(ShipStateType.Rotation);
+
+        _stateMachine.ChangeState(ShipStateType.Rotation);
     }
 
     private void OnRotationCompleted()
     {
-        ChangeState(ShipStateType.Moving);
+        _stateMachine.ChangeState(ShipStateType.Moving);
     }
 
     private void OnMovementCompleted()
     {
-        ChangeState(ShipStateType.Idle);
+        _stateMachine.ChangeState(ShipStateType.Idle);
 
         _movingState.ClearRoute();
-        _route = null;
 
         MovementCompleted?.Invoke(this);
     }
