@@ -4,10 +4,13 @@ using Zenject;
 public class MenuNavigation : MonoBehaviour
 {
     [SerializeField] private MainMenuWindow _mainMenuWindow;
+    [SerializeField] private ZonesWindow _zonesWindow;
+    [SerializeField] private LeaderboardWindow _leaderboardWindow;
+
     [SerializeField] private SettingsWindow _settingsWindow;
     [SerializeField] private RemoveAdsWindow _removeAdsWindow;
+
     [SerializeField] private BottomNavigationPanel _bottomNavigationPanel;
-    [SerializeField] private ZonesWindow _zonesWindow;
 
     private void Start()
     {
@@ -22,8 +25,9 @@ public class MenuNavigation : MonoBehaviour
         _settingsWindow.CloseRequested += CloseSettings;
         _removeAdsWindow.CloseRequested += CloseRemoveAds;
 
-        _bottomNavigationPanel.ZonesRequested += OpenZones;
         _bottomNavigationPanel.HomeRequested += OpenMainMenu;
+        _bottomNavigationPanel.ZonesRequested += OpenZones;
+        _bottomNavigationPanel.LeaderboardRequested += OpenLeaderboard;
     }
 
     private void OnDisable()
@@ -34,8 +38,9 @@ public class MenuNavigation : MonoBehaviour
         _settingsWindow.CloseRequested -= CloseSettings;
         _removeAdsWindow.CloseRequested -= CloseRemoveAds;
 
-        _bottomNavigationPanel.ZonesRequested -= OpenZones;
         _bottomNavigationPanel.HomeRequested -= OpenMainMenu;
+        _bottomNavigationPanel.ZonesRequested -= OpenZones;
+        _bottomNavigationPanel.LeaderboardRequested -= OpenLeaderboard;
     }
 
     private void OpenSettings()
@@ -58,15 +63,27 @@ public class MenuNavigation : MonoBehaviour
         _removeAdsWindow.Hide();
     }
 
-    private void OpenZones()
-    {
-        _mainMenuWindow.Hide();
-        _zonesWindow.Show();
-    }
-
     private void OpenMainMenu()
     {
+        ShowScreen(_mainMenuWindow);
+    }
+
+    private void OpenZones()
+    {
+        ShowScreen(_zonesWindow);
+    }
+
+    private void OpenLeaderboard()
+    {
+        ShowScreen(_leaderboardWindow);
+    }
+
+    private void ShowScreen(Window window)
+    {
+        _mainMenuWindow.Hide();
         _zonesWindow.Hide();
-        _mainMenuWindow.Show();
+        _leaderboardWindow.Hide();
+
+        window.Show();
     }
 }
