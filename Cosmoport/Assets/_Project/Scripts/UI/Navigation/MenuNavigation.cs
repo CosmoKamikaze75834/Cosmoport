@@ -3,14 +3,16 @@ using Zenject;
 
 public class MenuNavigation : MonoBehaviour
 {
-    private const string StationSceneName = "StationScene";
-    private const string LevelSceneName = "GameplayScene";
-
     [SerializeField] private MainMenuWindow _mainMenuWindow;
     [SerializeField] private SettingsWindow _settingsWindow;
     [SerializeField] private RemoveAdsWindow _removeAdsWindow;
+    [SerializeField] private BottomNavigationPanel _bottomNavigationPanel;
+    [SerializeField] private ZonesWindow _zonesWindow;
 
-    private SceneLoader _sceneLoader;
+    private void Start()
+    {
+        OpenMainMenu();
+    }
 
     private void OnEnable()
     {
@@ -20,9 +22,8 @@ public class MenuNavigation : MonoBehaviour
         _settingsWindow.CloseRequested += CloseSettings;
         _removeAdsWindow.CloseRequested += CloseRemoveAds;
 
-        _mainMenuWindow.StationRequested += OpenStation;
-
-        _mainMenuWindow.LevelRequested += OpenLevel;
+        _bottomNavigationPanel.ZonesRequested += OpenZones;
+        _bottomNavigationPanel.HomeRequested += OpenMainMenu;
     }
 
     private void OnDisable()
@@ -33,9 +34,8 @@ public class MenuNavigation : MonoBehaviour
         _settingsWindow.CloseRequested -= CloseSettings;
         _removeAdsWindow.CloseRequested -= CloseRemoveAds;
 
-        _mainMenuWindow.StationRequested -= OpenStation;
-
-        _mainMenuWindow.LevelRequested -= OpenLevel;
+        _bottomNavigationPanel.ZonesRequested -= OpenZones;
+        _bottomNavigationPanel.HomeRequested -= OpenMainMenu;
     }
 
     private void OpenSettings()
@@ -58,19 +58,15 @@ public class MenuNavigation : MonoBehaviour
         _removeAdsWindow.Hide();
     }
 
-    private void OpenStation()
+    private void OpenZones()
     {
-        StartCoroutine(_sceneLoader.LoadAsync(StationSceneName));
+        _mainMenuWindow.Hide();
+        _zonesWindow.Show();
     }
 
-    private void OpenLevel()
+    private void OpenMainMenu()
     {
-        StartCoroutine(_sceneLoader.LoadAsync(LevelSceneName));
-    }
-
-    [Inject]
-    private void Construct(SceneLoader sceneLoader)
-    {
-        _sceneLoader = sceneLoader;
+        _zonesWindow.Hide();
+        _mainMenuWindow.Show();
     }
 }
