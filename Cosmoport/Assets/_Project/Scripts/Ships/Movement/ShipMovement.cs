@@ -20,6 +20,7 @@ public class ShipMovement : MonoBehaviour
 
     public event Action<ShipMovement, Vector3, int> RouteProgressed;
     public event Action<ShipMovement> MovementCompleted;
+    public event Action<ShipMovement> MovementStopped;
 
     private void Awake()
     {
@@ -66,6 +67,19 @@ public class ShipMovement : MonoBehaviour
         _rotationState.SetDirection(direction);
 
         _stateMachine.ChangeState(ShipStateType.Rotation);
+    }
+
+    public void Stop()
+    {
+        if (_stateMachine.IsCurrentState(ShipStateType.Idle))
+            return;
+
+        _stateMachine.ChangeState(ShipStateType.Idle);
+
+        _movingState.ClearRoute();
+
+        MovementStopped?.Invoke(this);
+
     }
 
     private void OnRotationCompleted()

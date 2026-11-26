@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zenject;
 
 public class ShipDetector
 {
@@ -24,26 +23,28 @@ public class ShipDetector
     private Ship FindClosestShip(Vector3 worldPosition)
     {
         Ship closestShip = null;
-        float closestDistance = float.PositiveInfinity;
+        float closestSqrDistance = float.PositiveInfinity;
 
-        foreach (var ship in _ships)
+        foreach (Ship ship in _ships)
         {
             if (!ship.ShipMovement.CanReceiveRoute)
                 continue;
 
-            float distance = CalculateDistance(worldPosition, ship.InteractionArea.Center);
+            float sqrDistance = CalculateSqrDistance(worldPosition, ship.InteractionArea.Center);
+            float radius = ship.InteractionArea.Radius;
+            float sqrRadius = radius * radius;
 
-            if (distance > ship.InteractionArea.Radius || distance >= closestDistance)
+            if (sqrDistance > sqrRadius || sqrDistance >= closestSqrDistance)
                 continue;
 
             closestShip = ship;
-            closestDistance = distance;
+            closestSqrDistance = sqrDistance;
         }
 
         return closestShip;
     }
 
-    private float CalculateDistance(Vector3 position, Vector3 center)
+    private float CalculateSqrDistance(Vector3 position, Vector3 center)
     {
         Vector3 offset = position - center;
         Vector2 planarOffset = new Vector2(offset.x, offset.z);

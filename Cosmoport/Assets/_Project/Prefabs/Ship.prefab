@@ -102,6 +102,9 @@ GameObject:
   - component: {fileID: 355944920884327848}
   - component: {fileID: 2002393272018946452}
   - component: {fileID: 3016718897691934301}
+  - component: {fileID: 176709564672217122}
+  - component: {fileID: 3062822715032835393}
+  - component: {fileID: 4578759888830443663}
   m_Layer: 7
   m_Name: Ship
   m_TagString: Untagged
@@ -154,8 +157,68 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27893e4685e9dc646ad2acb9bfe03518, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _rotationSpeed: 100
-  _movementSpeed: 50
+  _rotationSpeed: 300
+  _movementSpeed: 20
+--- !u!114 &176709564672217122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5409464858220921167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4efa6bc6fc521e64d9421082ca1fef9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!135 &3062822715032835393
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5409464858220921167}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 8.492543
+  m_Center: {x: -0.021699496, y: 3.4239104, z: 1.4731388}
+--- !u!54 &4578759888830443663
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5409464858220921167}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1001 &4073090277726280902
 PrefabInstance:
   m_ObjectHideFlags: 0

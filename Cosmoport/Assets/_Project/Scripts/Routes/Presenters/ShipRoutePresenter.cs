@@ -39,7 +39,7 @@ public class ShipRoutePresenter : MonoBehaviour
         Subscribe(shipMovement);
     }
 
-    private void OnMovementCompleted(ShipMovement shipMovement)
+    private void OnMovementEnded(ShipMovement shipMovement)
     {
         Unsubscribe(shipMovement);
 
@@ -57,13 +57,15 @@ public class ShipRoutePresenter : MonoBehaviour
     private void Subscribe(ShipMovement shipMovement)
     {
         shipMovement.RouteProgressed += OnRouteProgressed;
-        shipMovement.MovementCompleted += OnMovementCompleted;
+        shipMovement.MovementCompleted += OnMovementEnded;
+        shipMovement.MovementStopped += OnMovementEnded;
     }
 
     private void Unsubscribe(ShipMovement shipMovement)
     {
         shipMovement.RouteProgressed -= OnRouteProgressed;
-        shipMovement.MovementCompleted -= OnMovementCompleted;
+        shipMovement.MovementCompleted -= OnMovementEnded;
+        shipMovement.MovementStopped -= OnMovementEnded;
     }
 
     [Inject]
