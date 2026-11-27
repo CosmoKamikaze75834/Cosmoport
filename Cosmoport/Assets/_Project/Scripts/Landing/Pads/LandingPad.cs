@@ -17,4 +17,28 @@ public class LandingPad : MonoBehaviour
     {
         return ship != null && _landingPadState == LandingPadState.Reserved && _reservedShip == ship;
     }
+
+    //резервация
+    public void Reserve(Ship ship)
+    {
+        if (ship == null)
+            return;
+
+        if(_landingPadState != LandingPadState.Free)
+            return;
+
+        _reservedShip = ship;
+        _landingPadState = LandingPadState.Reserved;
+    }
+
+    //становится свободной
+    public void Release(Ship ship)
+    {
+        if(IsReservedFor(ship) == false)
+            return;
+
+        _reservedShip = null;
+
+        _landingPadState = LandingPadState.Free;
+    }
 }

@@ -18,4 +18,15 @@ public class LandingPadDetector : MonoBehaviour
 
         return null;
     }
+
+    public LandingPad FindReservedPad(Ship ship)
+    {
+        foreach (LandingPad pad in _landingPads)
+        {
+            if (pad.IsReservedFor(ship))
+                return pad;
+        }
+
+        return null;
+    }
 }
