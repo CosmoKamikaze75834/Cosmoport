@@ -22,5 +22,8 @@ public class GameplayInstaller : MonoInstaller
 
         Container.Bind<IRouteConstraint>().To<MapBoundsValidator>().FromComponentInHierarchy().AsSingle();
         Container.Bind<IRouteConstraint>().To<ObstacleValidator>().AsSingle();
+
+        Container.Bind<LandingValidator>().AsSingle();
+        Container.Bind<LandingPadDetector>().FromComponentInHierarchy().AsSingle();
     }
 }
