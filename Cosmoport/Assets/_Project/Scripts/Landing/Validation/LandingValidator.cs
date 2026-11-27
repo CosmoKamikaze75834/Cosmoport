@@ -13,9 +13,9 @@ public class LandingValidator
     }
 
     //допустима ли посадка?
-    public bool Validate(Ship ship)
+    public bool Validate(Ship ship, out LandingPad landingPad)
     {
-        LandingPad landingPad = _landingPadDetector.FindPad(ship.transform.position);
+        landingPad = _landingPadDetector.FindPad(ship.transform.position);
 
         if(landingPad == null)
             return false;

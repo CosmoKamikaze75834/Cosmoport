@@ -16,9 +16,6 @@ public class ShipCollisionDetector : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.TryGetComponent(out Ship otherShip))
-        {
             CollisionDetected?.Invoke(_ship, otherShip);
-            Debug.Log("ֲûחמג סמבûעטÿ");
-        }
     }
 }

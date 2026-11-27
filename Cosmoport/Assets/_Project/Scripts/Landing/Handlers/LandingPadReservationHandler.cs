@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
@@ -52,13 +53,20 @@ public class LandingPadReservationHandler : MonoBehaviour
             if (ship.ShipMovement != movement)
                 continue;
 
-            LandingPad landingPad = _landingPadDetector.FindReservedPad(ship);
-
-            if (landingPad != null)
-                landingPad.Release(ship);
+            ReleaseReservation(ship);
 
             break;
         }
+    }
+
+    public void ReleaseReservation(Ship ship)
+    {
+        LandingPad landingPad = _landingPadDetector.FindReservedPad(ship);
+
+        if (landingPad == null)
+            return;
+
+        landingPad.Release(ship);
     }
 
     [Inject]
@@ -67,4 +75,5 @@ public class LandingPadReservationHandler : MonoBehaviour
         _routeDrawingSession = routeDrawingSession;
         _landingPadDetector = landingPadDetector;
     }
+
 }

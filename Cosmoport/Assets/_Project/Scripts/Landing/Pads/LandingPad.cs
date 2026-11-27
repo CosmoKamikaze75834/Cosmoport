@@ -41,4 +41,13 @@ public class LandingPad : MonoBehaviour
 
         _landingPadState = LandingPadState.Free;
     }
+
+    //становится занятой
+    public void Occupy(Ship ship)
+    {
+        if (!IsReservedFor(ship))
+            return;
+
+        _landingPadState = LandingPadState.Occupied;
+    }
 }

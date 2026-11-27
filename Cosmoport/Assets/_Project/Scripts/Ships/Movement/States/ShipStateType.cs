@@ -2,5 +2,7 @@ public enum ShipStateType
 {
     Idle,
     Rotation,
-    Moving
+    Moving,
+    Landing,
+    Landed
 }

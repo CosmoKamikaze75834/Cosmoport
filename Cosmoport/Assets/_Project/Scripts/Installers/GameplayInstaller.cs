@@ -25,5 +25,6 @@ public class GameplayInstaller : MonoInstaller
 
         Container.Bind<LandingValidator>().AsSingle();
         Container.Bind<LandingPadDetector>().FromComponentInHierarchy().AsSingle();
+        Container.Bind<LandingPadReservationHandler>().FromComponentInHierarchy().AsSingle();
     }
 }
