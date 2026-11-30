@@ -1,0 +1,196 @@
+fileFormatVersion: 2
+guid: 59df60a6daab79846956f08c3d633437
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_1"
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 300
+        width: 1102
+        height: 652
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a26e2bcb233b5043bc883c63ffbe931
+      internalID: 1049638679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_0": -1030855580
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_1": 1049638679
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_10": -1398020012
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_11": -784743328
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_12": 204813179
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_13": -1310726811
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_14": -1503078808
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_15": 2123608106
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_16": -196878878
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_17": 148159064
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_18": -145860335
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_19": -1533128222
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_2": -302865206
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_20": 1654168825
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_21": -1740378085
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_22": 748849876
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_23": 1338314315
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_24": -1884422483
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_25": -2008560518
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_26": -162005914
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_27": -579345401
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_28": 585285635
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_29": -1388794766
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_3": 1348199946
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_30": -454848974
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_31": -732262372
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_32": 134804244
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_33": 1929283499
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_34": 1251973841
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_4": -1093012204
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_5": 604330908
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_6": 78977168
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_7": 1549069272
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_8": -264185864
+      "\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430_9": -557903358
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
