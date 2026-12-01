@@ -32,5 +32,8 @@ public class GameplayInstaller : MonoInstaller
         Container.Bind<LevelTimerView>().FromComponentInHierarchy().AsSingle();
         Container.BindInterfacesTo<LevelTimerPresenter>().AsSingle();
         Container.BindInterfacesTo<LevelTimerTest>().AsSingle();
+
+        Container.Bind<LevelStateMachineFactory>().AsSingle();
+        Container.BindInterfacesAndSelfTo<LevelSession>().AsSingle();
     }
 }
