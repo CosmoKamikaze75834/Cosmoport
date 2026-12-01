@@ -40,8 +40,6 @@ public class LevelTimerTest : IInitializable, IDisposable
             return;
 
         _lastDisplayedSecond = seconds;
-
-        Debug.Log($"[LevelTimerTest] Remaining time: {seconds}");
     }
 
     private void OnTimeExpired()

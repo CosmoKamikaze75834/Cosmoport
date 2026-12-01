@@ -1,0 +1,11 @@
+using Zenject;
+
+public class LandingInstaller : MonoInstaller
+{
+    public override void InstallBindings()
+    {
+        Container.Bind<LandingValidator>().AsSingle();
+        Container.Bind<LandingPadDetector>().FromComponentInHierarchy().AsSingle();
+        Container.Bind<LandingPadReservationHandler>().FromComponentInHierarchy().AsSingle();
+    }
+}
