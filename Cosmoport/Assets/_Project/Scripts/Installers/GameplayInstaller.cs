@@ -27,5 +27,10 @@ public class GameplayInstaller : MonoInstaller
         Container.Bind<LandingPadDetector>().FromComponentInHierarchy().AsSingle();
         Container.Bind<LandingPadReservationHandler>().FromComponentInHierarchy().AsSingle();
         Container.Bind<ScreenOrientationDetector>().FromComponentInHierarchy().AsSingle();
+
+        Container.BindInterfacesAndSelfTo<LevelTimer>().AsSingle();
+        Container.Bind<LevelTimerView>().FromComponentInHierarchy().AsSingle();
+        Container.BindInterfacesTo<LevelTimerPresenter>().AsSingle();
+        Container.BindInterfacesTo<LevelTimerTest>().AsSingle();
     }
 }
