@@ -20,6 +20,7 @@ public class ShipMovement : MonoBehaviour
     public event Action<ShipMovement, Vector3, int> RouteProgressed;
     public event Action<ShipMovement> MovementCompleted;
     public event Action<ShipMovement> MovementStopped;
+    public event Action<ShipMovement> LandingCompleted;
 
     private void Awake()
     {
@@ -112,5 +113,6 @@ public class ShipMovement : MonoBehaviour
     private void OnLandingCompleted()
     {
         _stateMachine.ChangeState(ShipStateType.Landed);
+        LandingCompleted?.Invoke(this);
     }
 }
