@@ -1,0 +1,235 @@
+fileFormatVersion: 2
+guid: ea7eda1aa1c4c6544a1f7bee93f8b8d3
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Exit_7
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 231
+        width: 728
+        height: 719
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09b8726ab2641bf48b5d1a639dfcdbdc
+      internalID: -681619966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 723f1cb56b0f5a047bcef7b1c5b60e09
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Exit_0: 1580686956
+      Exit_1: 635918865
+      Exit_10: -715855378
+      Exit_11: 510849675
+      Exit_12: 1254885335
+      Exit_13: -428112198
+      Exit_14: 855157620
+      Exit_15: 1115998842
+      Exit_16: 1203658476
+      Exit_17: -1033633705
+      Exit_18: 2016713672
+      Exit_19: -678846224
+      Exit_2: -623158027
+      Exit_20: -1659424842
+      Exit_21: -830358121
+      Exit_22: -648350087
+      Exit_23: 1906986140
+      Exit_24: -1849602663
+      Exit_25: 1275531251
+      Exit_26: 579050565
+      Exit_27: 1488507180
+      Exit_28: 2131556035
+      Exit_29: 1686895530
+      Exit_3: -2043746201
+      Exit_30: 1328995242
+      Exit_31: 1955466745
+      Exit_32: -1079550950
+      Exit_33: -1097229963
+      Exit_34: -404142907
+      Exit_35: 832226304
+      Exit_36: -1027789395
+      Exit_37: -1677323417
+      Exit_38: 117617546
+      Exit_39: 1242878458
+      Exit_4: 1346489180
+      Exit_40: -937545965
+      Exit_41: -320678296
+      Exit_42: 396502912
+      Exit_43: 1836297807
+      Exit_44: 98937480
+      Exit_45: 2076965174
+      Exit_46: 1496388533
+      Exit_47: -1188638785
+      Exit_48: 851211820
+      Exit_49: -224294493
+      Exit_5: -886388502
+      Exit_50: 786800283
+      Exit_51: 1967775778
+      Exit_52: 152466711
+      Exit_53: -745308430
+      Exit_54: 1103187200
+      Exit_55: 1271059679
+      Exit_56: -1582921093
+      Exit_57: -1607277137
+      Exit_58: -1425796638
+      Exit_59: -1575215842
+      Exit_6: 1473215455
+      Exit_60: 588105301
+      Exit_61: 221361711
+      Exit_62: -1179134573
+      Exit_63: 494344240
+      Exit_64: -191736942
+      Exit_65: 827418587
+      Exit_66: 1489375725
+      Exit_67: -9988521
+      Exit_68: 1732646318
+      Exit_69: 220018512
+      Exit_7: -681619966
+      Exit_70: -1469876598
+      Exit_71: -1060731929
+      Exit_72: -567196700
+      Exit_73: -2054659661
+      Exit_8: -162352389
+      Exit_9: 1658447055
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
