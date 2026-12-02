@@ -15,4 +15,11 @@ public class SceneLoader
 
         yield return waitLoading;
     }
+
+    public void ReloadCurrentScene()
+    {
+        string sceneName = SceneManager.GetActiveScene().name;
+
+        Load(sceneName);
+    }
 }

@@ -273,6 +273,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _closeButton: {fileID: 602294665}
   _pauseButton: {fileID: 1154300439}
+  _restartButton: {fileID: 639544431}
 --- !u!225 &85245600
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -646,6 +647,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _pauseWindow: {fileID: 85245599}
   _victoryWindow: {fileID: 598933249}
+  _defeatWindow: {fileID: 1713359377}
 --- !u!1 &274773402
 GameObject:
   m_ObjectHideFlags: 0
@@ -2188,7 +2190,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &598933248
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3114,6 +3116,7 @@ Transform:
   - {fileID: 1769024415}
   - {fileID: 2105697016}
   - {fileID: 231642151}
+  - {fileID: 1214459639}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &867177899
@@ -4123,6 +4126,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1201877666}
   m_CullTransparentMesh: 1
+--- !u!1 &1214459638
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1214459639}
+  - component: {fileID: 1214459640}
+  m_Layer: 0
+  m_Name: GameplaySceneNavigation
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1214459639
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1214459638}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 865721897}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1214459640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1214459638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01d22f227fef14d4aaf60f10d4c420e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _pauseWindow: {fileID: 85245599}
+  _defeatWindow: {fileID: 1713359377}
 --- !u!1 &1225563868
 GameObject:
   m_ObjectHideFlags: 0
@@ -5591,7 +5640,7 @@ GameObject:
   - component: {fileID: 1585790642}
   - component: {fileID: 1585790641}
   m_Layer: 0
-  m_Name: ButtonNextLevel
+  m_Name: ButtonRestart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6371,6 +6420,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1713359375}
   - component: {fileID: 1713359376}
+  - component: {fileID: 1713359377}
   m_Layer: 0
   m_Name: DefeatWindow
   m_TagString: Untagged
@@ -6412,6 +6462,20 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &1713359377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1713359374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b404be2b301b19c42b174dba918083c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _closeButton: {fileID: 527024472}
+  _restartButton: {fileID: 1585790641}
 --- !u!1 &1742515883
 GameObject:
   m_ObjectHideFlags: 0
