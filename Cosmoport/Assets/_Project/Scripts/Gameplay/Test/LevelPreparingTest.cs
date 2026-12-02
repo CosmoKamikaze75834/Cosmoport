@@ -4,7 +4,7 @@ using Zenject;
 public class LevelPreparingTest : ITickable
 {
     private const float PreparationTime = 5f;
-    private const float InitialLevelTime = 65f;
+    private const float InitialLevelTime = 10f;
 
     private readonly LevelSession _levelSession;
 

@@ -5,7 +5,10 @@ public class LevelInstaller : MonoInstaller
     public override void InstallBindings()
     {
         Container.BindInterfacesAndSelfTo<LevelTimer>().AsSingle();
+
         Container.BindInterfacesAndSelfTo<LevelVictoryChecker>().AsSingle();
+        Container.BindInterfacesAndSelfTo<LevelDefeatChecker>().AsSingle();
+
         Container.Bind<LevelTimerView>().FromComponentInHierarchy().AsSingle();
         Container.BindInterfacesTo<LevelTimerPresenter>().AsSingle();
 

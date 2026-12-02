@@ -1,7 +1,8 @@
+using System;
 using UnityEngine;
 using Zenject;
 
-public class LevelSession : IInitializable
+public class LevelSession : IInitializable, IDisposable
 {
     private readonly LevelTimer _levelTimer;
     private readonly LevelStateMachineFactory _stateMachineFactory;
@@ -9,18 +10,20 @@ public class LevelSession : IInitializable
     private readonly GameplayInputBlocker _inputBlocker;
     private readonly ShipMovementBlocker _shipMovementBlocker;
     private readonly LevelVictoryChecker _victoryChecker;
+    private readonly LevelDefeatChecker _defeatChecker;
 
     private StateMachine<LevelStateType> _stateMachine;
 
     [Inject]
     public LevelSession(LevelTimer levelTimer, LevelStateMachineFactory stateMachineFactory, GameplayInputBlocker inputBlocker, 
-        ShipMovementBlocker shipMovementBlocker, LevelVictoryChecker victoryChecker)
+        ShipMovementBlocker shipMovementBlocker, LevelVictoryChecker victoryChecker, LevelDefeatChecker defeatChecker)
     {
         _levelTimer = levelTimer;
         _stateMachineFactory = stateMachineFactory;
         _inputBlocker = inputBlocker;
         _shipMovementBlocker = shipMovementBlocker;
         _victoryChecker = victoryChecker;
+        _defeatChecker = defeatChecker;
     }
 
     public void Initialize()
@@ -29,11 +32,13 @@ public class LevelSession : IInitializable
         ChangeState(LevelStateType.Preparing);
 
         _victoryChecker.VictoryAchieved += OnVictoryAchieved;
+        _defeatChecker.DefeatOccurred += OnDefeatOccurred;
     }
 
     public void Dispose()
     {
         _victoryChecker.VictoryAchieved -= OnVictoryAchieved;
+        _defeatChecker.DefeatOccurred -= OnDefeatOccurred;
     }
 
     // запускаем уровень
@@ -77,6 +82,16 @@ public class LevelSession : IInitializable
         ChangeState(LevelStateType.Victory);
 
         Debug.Log("Level completed: Victory");
+    }
+
+    private void OnDefeatOccurred()
+    {
+        if (!_stateMachine.IsCurrentState(LevelStateType.Playing))
+            return;
+
+        ChangeState(LevelStateType.Defeat);
+
+        Debug.Log("Level completed: Defeat");
     }
 
     private void ChangeState(LevelStateType stateType)
