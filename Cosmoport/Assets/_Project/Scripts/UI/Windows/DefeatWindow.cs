@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class DefeatWindow : ClosableWindow
+public class DefeatWindow : GameplayWindow
 {
     [SerializeField] private Button _restartButton;
 

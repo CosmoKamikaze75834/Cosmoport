@@ -272,6 +272,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _closeButton: {fileID: 602294665}
+  _mainMenuButton: {fileID: 948604849}
   _pauseButton: {fileID: 1154300439}
   _restartButton: {fileID: 639544431}
 --- !u!225 &85245600
@@ -2227,6 +2228,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _closeButton: {fileID: 2085068135}
+  _mainMenuButton: {fileID: 2085068135}
 --- !u!225 &598933250
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -4172,6 +4174,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _pauseWindow: {fileID: 85245599}
   _defeatWindow: {fileID: 1713359377}
+  _victoryWindow: {fileID: 598933249}
 --- !u!1 &1225563868
 GameObject:
   m_ObjectHideFlags: 0
@@ -6475,6 +6478,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _closeButton: {fileID: 527024472}
+  _mainMenuButton: {fileID: 527024472}
   _restartButton: {fileID: 1585790641}
 --- !u!1 &1742515883
 GameObject:

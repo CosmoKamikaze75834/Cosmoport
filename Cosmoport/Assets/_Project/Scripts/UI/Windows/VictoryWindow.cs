@@ -1,4 +1,8 @@
-public class VictoryWindow : ClosableWindow
+using System;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class VictoryWindow : GameplayWindow
 {
 
 }

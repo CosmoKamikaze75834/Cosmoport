@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class PauseWindow : ClosableWindow
+public class PauseWindow : GameplayWindow
 {
     [SerializeField] private Button _pauseButton;
     [SerializeField] private Button _restartButton;
