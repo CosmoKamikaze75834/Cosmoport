@@ -1,18 +1,17 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
-public class LevelPreparingState : MonoBehaviour
+public class LevelPreparingState : State
 {
-    // Start is called before the first frame update
-    void Start()
+    private readonly GameplayInputBlocker _inputBlocker;
+    private readonly ShipMovementBlocker _movementBlocker;
+
+    public LevelPreparingState(GameplayInputBlocker inputBlocker, ShipMovementBlocker movementBlocker)
     {
-        
+        _inputBlocker = inputBlocker;
+        _movementBlocker = movementBlocker;
     }
 
-    // Update is called once per frame
-    void Update()
+    public override void Enter()
     {
-        
+        _inputBlocker.Block();
+        _movementBlocker.Block();
     }
 }

@@ -1,24 +1,20 @@
-public class LevelPlayingState : IState
+public class LevelPlayingState : State
 {
     private readonly LevelTimer _levelTimer;
+    private readonly GameplayInputBlocker _inputBlocker;
+    private readonly ShipMovementBlocker _movementBlocker;
 
-    public LevelPlayingState(LevelTimer levelTimer)
+    public LevelPlayingState(LevelTimer levelTimer, GameplayInputBlocker inputBlocker, ShipMovementBlocker movementBlocker)
     {
         _levelTimer = levelTimer;
+        _inputBlocker = inputBlocker;
+        _movementBlocker = movementBlocker;
     }
 
-    public void Enter()
+    public override void Enter()
     {
         _levelTimer.Resume();
-    }
-
-    public void Update()
-    {
-
-    }
-
-    public void Exit()
-    {
-
+        _inputBlocker.Unblock();
+        _movementBlocker.Unblock();
     }
 }

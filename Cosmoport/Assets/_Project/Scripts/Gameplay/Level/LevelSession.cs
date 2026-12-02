@@ -1,24 +1,41 @@
 using Zenject;
 
-//Управление жизненным циклом уровня и запросы на переходы между состояниями
 public class LevelSession : IInitializable
 {
     private readonly LevelTimer _levelTimer;
     private readonly LevelStateMachineFactory _stateMachineFactory;
 
+    private readonly GameplayInputBlocker _inputBlocker;
+    private readonly ShipMovementBlocker _shipMovementBlocker;
+
     private StateMachine<LevelStateType> _stateMachine;
 
     [Inject]
-    public LevelSession(LevelTimer levelTimer, LevelStateMachineFactory stateMachineFactory)
+    public LevelSession(LevelTimer levelTimer, LevelStateMachineFactory stateMachineFactory, GameplayInputBlocker inputBlocker, ShipMovementBlocker shipMovementBlocker)
     {
         _levelTimer = levelTimer;
         _stateMachineFactory = stateMachineFactory;
+        _inputBlocker = inputBlocker;
+        _shipMovementBlocker = shipMovementBlocker;
     }
 
     public void Initialize()
     {
-        _stateMachine = _stateMachineFactory.Create(_levelTimer);
+        _stateMachine = _stateMachineFactory.Create(_levelTimer, _inputBlocker, _shipMovementBlocker);
+        ChangeState(LevelStateType.Preparing);
+    }
+
+    // запускаем уровень
+    public bool StartLevel(float initialTime)
+    {
+        if (!_stateMachine.IsCurrentState(LevelStateType.Preparing))
+            return false;
+
+        _levelTimer.Start(initialTime);
+
         ChangeState(LevelStateType.Playing);
+
+        return true;
     }
 
     public bool Pause()

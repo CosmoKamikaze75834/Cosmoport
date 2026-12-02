@@ -14,13 +14,14 @@ public class RouteDrawingSession : IInitializable, IDisposable
     private readonly ScreenToWorldConverter _screenToWorldConverter;
     private readonly RouteValidator _routeValidator;
     private readonly RouteProcessor _routeProcessor;
+    private readonly GameplayInputBlocker _inputBlocker;
 
     private Ship _currentShip;
 
     public event Action<Ship, IReadOnlyList<Vector3>> RouteCompleted;
 
     public RouteDrawingSession(IRouteInput routeInput, ShipDetector shipDetector, RouteBuilder routeBuilder,
-        ScreenToWorldConverter screenToWorldConverter, RouteValidator routeValidator, RouteProcessor routeProcessor)
+        ScreenToWorldConverter screenToWorldConverter, RouteValidator routeValidator, RouteProcessor routeProcessor, GameplayInputBlocker inputBlocker)
     {
         _routeInput = routeInput;
         _shipDetector = shipDetector;
@@ -28,6 +29,7 @@ public class RouteDrawingSession : IInitializable, IDisposable
         _screenToWorldConverter = screenToWorldConverter;
         _routeValidator = routeValidator;
         _routeProcessor = routeProcessor;
+        _inputBlocker = inputBlocker;
     }
 
     public void Initialize()
@@ -35,6 +37,7 @@ public class RouteDrawingSession : IInitializable, IDisposable
         _routeInput.PointerPressed += StartDrawing;
         _routeInput.PointerMoved += ContinueDrawing;
         _routeInput.PointerReleased += FinishDrawing;
+        _inputBlocker.InputBlocked += CompleteSession;
     }
 
     public void Dispose()
@@ -42,6 +45,7 @@ public class RouteDrawingSession : IInitializable, IDisposable
         _routeInput.PointerPressed -= StartDrawing;
         _routeInput.PointerMoved -= ContinueDrawing;
         _routeInput.PointerReleased -= FinishDrawing;
+        _inputBlocker.InputBlocked -= CompleteSession;
     }
 
     private void StartDrawing(Vector2 screenCoordinates)

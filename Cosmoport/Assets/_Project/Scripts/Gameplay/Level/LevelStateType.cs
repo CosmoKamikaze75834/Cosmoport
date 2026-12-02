@@ -1,5 +1,8 @@
 public enum LevelStateType
 {
+    Preparing,
     Playing,
-    Paused
+    Paused,
+    Victory,
+    Defeat
 }

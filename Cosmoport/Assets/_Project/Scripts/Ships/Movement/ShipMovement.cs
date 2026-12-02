@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Zenject;
 
 public class ShipMovement : MonoBehaviour
 {
@@ -14,6 +15,8 @@ public class ShipMovement : MonoBehaviour
     private ShipRotationState _rotationState;
     private ShipMovingState _movingState;
     private ShipLandingState _landingState;
+
+    private ShipMovementBlocker _movementBlocker;
 
     public bool CanReceiveRoute => _stateMachine != null && _stateMachine.IsCurrentState(ShipStateType.Idle);
 
@@ -40,6 +43,9 @@ public class ShipMovement : MonoBehaviour
 
     private void Update()
     {
+        if(_movementBlocker.IsBlocked)
+            return;
+
         _stateMachine.Update();
     }
 
@@ -114,5 +120,11 @@ public class ShipMovement : MonoBehaviour
     {
         _stateMachine.ChangeState(ShipStateType.Landed);
         LandingCompleted?.Invoke(this);
+    }
+
+    [Inject]
+    private void Construct(ShipMovementBlocker movementBlocker)
+    {
+        _movementBlocker = movementBlocker;
     }
 }
