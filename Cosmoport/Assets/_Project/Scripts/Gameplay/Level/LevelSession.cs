@@ -14,6 +14,8 @@ public class LevelSession : IInitializable, IDisposable
 
     private StateMachine<LevelStateType> _stateMachine;
 
+    public event Action <LevelStateType> StateChanged;
+
     [Inject]
     public LevelSession(LevelTimer levelTimer, LevelStateMachineFactory stateMachineFactory, GameplayInputBlocker inputBlocker, 
         ShipMovementBlocker shipMovementBlocker, LevelVictoryChecker victoryChecker, LevelDefeatChecker defeatChecker)
@@ -80,8 +82,6 @@ public class LevelSession : IInitializable, IDisposable
             return;
 
         ChangeState(LevelStateType.Victory);
-
-        Debug.Log("Level completed: Victory");
     }
 
     private void OnDefeatOccurred()
@@ -90,12 +90,12 @@ public class LevelSession : IInitializable, IDisposable
             return;
 
         ChangeState(LevelStateType.Defeat);
-
-        Debug.Log("Level completed: Defeat");
     }
 
     private void ChangeState(LevelStateType stateType)
     {
         _stateMachine.ChangeState(stateType);
+
+        StateChanged?.Invoke(stateType);
     }
 }
