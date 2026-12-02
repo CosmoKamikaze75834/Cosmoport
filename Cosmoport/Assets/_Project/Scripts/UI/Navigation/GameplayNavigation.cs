@@ -5,6 +5,7 @@ public class GameplayNavigation : MonoBehaviour
 {
     [SerializeField] private PauseWindow _pauseWindow;
     [SerializeField] private VictoryWindow _victoryWindow;
+    [SerializeField] private DefeatWindow _defeatWindow;
 
     private LevelSession _levelSession;
 
@@ -12,6 +13,7 @@ public class GameplayNavigation : MonoBehaviour
     {
         _pauseWindow.Hide();
         _victoryWindow.Hide();
+        _defeatWindow.Hide();
 
         _levelSession.StateChanged += OnLevelStateChanged;
     }
@@ -49,6 +51,9 @@ public class GameplayNavigation : MonoBehaviour
     {
         if (stateType == LevelStateType.Victory)
             _victoryWindow.Show();
+
+        if (stateType == LevelStateType.Defeat)
+            _defeatWindow.Show();
     }
 
     [Inject]
