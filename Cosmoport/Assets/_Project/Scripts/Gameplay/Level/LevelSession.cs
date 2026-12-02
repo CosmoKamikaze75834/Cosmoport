@@ -1,3 +1,4 @@
+using UnityEngine;
 using Zenject;
 
 public class LevelSession : IInitializable
@@ -7,22 +8,32 @@ public class LevelSession : IInitializable
 
     private readonly GameplayInputBlocker _inputBlocker;
     private readonly ShipMovementBlocker _shipMovementBlocker;
+    private readonly LevelVictoryChecker _victoryChecker;
 
     private StateMachine<LevelStateType> _stateMachine;
 
     [Inject]
-    public LevelSession(LevelTimer levelTimer, LevelStateMachineFactory stateMachineFactory, GameplayInputBlocker inputBlocker, ShipMovementBlocker shipMovementBlocker)
+    public LevelSession(LevelTimer levelTimer, LevelStateMachineFactory stateMachineFactory, GameplayInputBlocker inputBlocker, 
+        ShipMovementBlocker shipMovementBlocker, LevelVictoryChecker victoryChecker)
     {
         _levelTimer = levelTimer;
         _stateMachineFactory = stateMachineFactory;
         _inputBlocker = inputBlocker;
         _shipMovementBlocker = shipMovementBlocker;
+        _victoryChecker = victoryChecker;
     }
 
     public void Initialize()
     {
         _stateMachine = _stateMachineFactory.Create(_levelTimer, _inputBlocker, _shipMovementBlocker);
         ChangeState(LevelStateType.Preparing);
+
+        _victoryChecker.VictoryAchieved += OnVictoryAchieved;
+    }
+
+    public void Dispose()
+    {
+        _victoryChecker.VictoryAchieved -= OnVictoryAchieved;
     }
 
     // запускаем уровень
@@ -56,6 +67,16 @@ public class LevelSession : IInitializable
         ChangeState(LevelStateType.Playing);
 
         return true;
+    }
+
+    private void OnVictoryAchieved()
+    {
+        if (!_stateMachine.IsCurrentState(LevelStateType.Playing))
+            return;
+
+        ChangeState(LevelStateType.Victory);
+
+        Debug.Log("Level completed: Victory");
     }
 
     private void ChangeState(LevelStateType stateType)
