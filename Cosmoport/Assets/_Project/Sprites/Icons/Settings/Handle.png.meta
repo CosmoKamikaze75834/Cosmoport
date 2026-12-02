@@ -1,0 +1,259 @@
+fileFormatVersion: 2
+guid: ba9b638d40261744886e4fe6d530dad5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Handle_0
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 302
+        width: 656
+        height: 670
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e7e934d0d7938648862ae535b70f461
+      internalID: 1862835619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Handle_0: 1862835619
+      Handle_1: 914370011
+      Handle_10: 1654552279
+      Handle_11: 1876722293
+      Handle_12: 1475451982
+      Handle_13: -449243865
+      Handle_14: -559362521
+      Handle_15: -138509968
+      Handle_16: -407073239
+      Handle_17: -632614969
+      Handle_18: 933782866
+      Handle_19: 1698522811
+      Handle_2: -475219074
+      Handle_20: -1738267810
+      Handle_21: -488497661
+      Handle_22: 991480772
+      Handle_23: -460495915
+      Handle_24: -629744815
+      Handle_25: 2104378093
+      Handle_26: -537798847
+      Handle_27: 1422023320
+      Handle_28: 282571857
+      Handle_29: 1829979634
+      Handle_3: -1670273230
+      Handle_30: -1693283006
+      Handle_31: -689930172
+      Handle_32: -1844674695
+      Handle_33: 1161289230
+      Handle_34: -1501910133
+      Handle_35: -1725721716
+      Handle_36: -217933884
+      Handle_37: 15503545
+      Handle_38: 2047661923
+      Handle_39: -2140714646
+      Handle_4: 1830487463
+      Handle_40: 2031625861
+      Handle_41: 308079633
+      Handle_42: 1988185340
+      Handle_43: 1484700665
+      Handle_44: -6780005
+      Handle_45: 285476479
+      Handle_46: -681190118
+      Handle_47: 273324575
+      Handle_48: -2046044760
+      Handle_49: -1794093937
+      Handle_5: -74393789
+      Handle_50: 2074060366
+      Handle_51: -1352345480
+      Handle_52: 318436573
+      Handle_53: -1478068607
+      Handle_54: 1725599797
+      Handle_55: 1248786304
+      Handle_56: -514925871
+      Handle_57: 1935697647
+      Handle_58: -708364961
+      Handle_59: 840539036
+      Handle_6: -573540301
+      Handle_60: 526129200
+      Handle_61: 1360719161
+      Handle_62: -1770236304
+      Handle_63: 1629949639
+      Handle_64: 324236180
+      Handle_65: -1407476868
+      Handle_66: 101718691
+      Handle_67: 496504669
+      Handle_68: 989341599
+      Handle_69: 359210669
+      Handle_7: -1506801846
+      Handle_70: -1120729384
+      Handle_71: 471211888
+      Handle_72: 4289743
+      Handle_73: 1144907251
+      Handle_74: -1360631470
+      Handle_75: 1944509846
+      Handle_76: -1017510335
+      Handle_77: -1568655028
+      Handle_78: 549998611
+      Handle_79: -1975583889
+      Handle_8: -1461956021
+      Handle_80: 339148472
+      Handle_81: 652899143
+      Handle_82: -53165377
+      Handle_83: -2019268748
+      Handle_84: 494024354
+      Handle_85: -2117536100
+      Handle_86: -2081597570
+      Handle_87: -1024972407
+      Handle_88: -1195796876
+      Handle_89: 808176661
+      Handle_9: 613052625
+      Handle_90: 1601322077
+      Handle_91: 1641910334
+      Handle_92: 1503501563
+      Handle_93: -361814164
+      Handle_94: 179211833
+      Handle_95: 543255683
+      Handle_96: -306973139
+      Handle_97: 526616546
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
