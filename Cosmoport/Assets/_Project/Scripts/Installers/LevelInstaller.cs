@@ -18,5 +18,6 @@ public class LevelInstaller : MonoInstaller
         Container.Bind<TimeBoosterView>().FromComponentInHierarchy().AsSingle();
         Container.Bind<TimeBooster>().AsSingle();
         Container.BindInterfacesTo<TimeBoosterPresenter>().AsSingle();
+        Container.BindInterfacesTo<GameplayLifecycleReporter>().AsSingle();
     }
 }

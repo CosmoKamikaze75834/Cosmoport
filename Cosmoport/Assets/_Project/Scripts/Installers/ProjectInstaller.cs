@@ -7,5 +7,6 @@ public class ProjectInstaller : MonoInstaller
     {
         Container.Bind<SceneLoader>().AsSingle();
         Container.Bind<BoosterInventory>().AsSingle();
+        Container.Bind<IGameplayLifecycle>().To<YandexGameplayLifecycle>().AsSingle();
     }
 }
