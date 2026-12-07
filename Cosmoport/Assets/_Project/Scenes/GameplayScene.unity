@@ -4613,7 +4613,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _boosterButton: {fileID: 114202378}
   _boosterCountText: {fileID: 1701670170}
-  _adIcon: {fileID: 181673631}
+  _adIcon: {fileID: 181673633}
 --- !u!1 &1086669620
 GameObject:
   m_ObjectHideFlags: 0
