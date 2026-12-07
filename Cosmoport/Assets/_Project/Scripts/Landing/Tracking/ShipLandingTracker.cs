@@ -2,16 +2,15 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-//учёт количества космолётов и прогресса их посадки на уровне.
 public class ShipLandingTracker : MonoBehaviour
 {
-    [SerializeField] private List<ShipMovement> _shipMovements;//все космолёты
+    [SerializeField] private List<ShipMovement> _shipMovements;
 
-    private readonly HashSet<ShipMovement> _landedShips = new HashSet<ShipMovement>();//успешно посаженные космолёты
+    private readonly HashSet<ShipMovement> _landedShips = new HashSet<ShipMovement>();
 
-    public int TotalCount => _shipMovements.Count;//общее количество
-    public int LandedCount => _landedShips.Count;//посаженных
-    public int RemainingCount => TotalCount - LandedCount;//оставшиеся
+    public int TotalCount => _shipMovements.Count;
+    public int LandedCount => _landedShips.Count;
+    public int RemainingCount => TotalCount - LandedCount;
 
     public event Action<int> LandedCountChanged;
     public event Action AllShipsLanded;

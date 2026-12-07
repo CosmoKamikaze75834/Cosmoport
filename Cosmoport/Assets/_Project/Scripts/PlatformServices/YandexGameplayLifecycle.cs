@@ -1,4 +1,3 @@
-using UnityEngine;
 using YG;
 
 public class YandexGameplayLifecycle : IGameplayLifecycle

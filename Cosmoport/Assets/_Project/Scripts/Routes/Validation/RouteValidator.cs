@@ -19,7 +19,7 @@ public class RouteValidator
     {
         foreach (var constraint in _constraints)
         {
-            if (!constraint.IsValid(lastPointRoute, newPoint, ship))
+            if (constraint.IsValid(lastPointRoute, newPoint, ship) == false)
                 return false;
         }
 
@@ -36,7 +36,7 @@ public class RouteValidator
             Vector3 previousPoint = route[i - FirstSegmentEndIndex];
             Vector3 currentPoint = route[i];
 
-            if (!IsValid(previousPoint, currentPoint, ship))
+            if (IsValid(previousPoint, currentPoint, ship) == false)
                 return false;
         }
 

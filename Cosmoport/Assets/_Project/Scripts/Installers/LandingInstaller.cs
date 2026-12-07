@@ -10,5 +10,6 @@ public class LandingInstaller : MonoInstaller
         Container.Bind<ShipLandingTracker>().FromComponentInHierarchy().AsSingle();
 
         Container.BindInterfacesTo<LevelPreparingTest>().AsSingle();
+        Container.Bind<LandingPadReservationService>().AsSingle();
     }
 }

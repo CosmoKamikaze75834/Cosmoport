@@ -10,26 +10,22 @@ public class RouteDrawingSession : IInitializable, IDisposable
     private readonly IRouteInput _routeInput;
 
     private readonly ShipDetector _shipDetector;
-    private readonly RouteBuilder _routeBuilder;
-    private readonly ScreenToWorldConverter _screenToWorldConverter;
-    private readonly RouteValidator _routeValidator;
     private readonly RouteProcessor _routeProcessor;
     private readonly GameplayInputBlocker _inputBlocker;
+    private readonly RouteDraft _routeDraft;
 
     private Ship _currentShip;
 
     public event Action<Ship, IReadOnlyList<Vector3>> RouteCompleted;
 
-    public RouteDrawingSession(IRouteInput routeInput, ShipDetector shipDetector, RouteBuilder routeBuilder,
-        ScreenToWorldConverter screenToWorldConverter, RouteValidator routeValidator, RouteProcessor routeProcessor, GameplayInputBlocker inputBlocker)
+    public RouteDrawingSession(IRouteInput routeInput, ShipDetector shipDetector, RouteProcessor routeProcessor, 
+        GameplayInputBlocker inputBlocker, RouteDraft routeDraft)
     {
         _routeInput = routeInput;
         _shipDetector = shipDetector;
-        _routeBuilder = routeBuilder;
-        _screenToWorldConverter = screenToWorldConverter;
-        _routeValidator = routeValidator;
         _routeProcessor = routeProcessor;
         _inputBlocker = inputBlocker;
+        _routeDraft = routeDraft;
     }
 
     public void Initialize()
@@ -55,8 +51,7 @@ public class RouteDrawingSession : IInitializable, IDisposable
         if (_currentShip == null)
             return;
 
-        _routeBuilder.Clear();
-        _routeBuilder.AddPoint(_currentShip.InteractionArea.Center);
+        _routeDraft.Start(_currentShip.InteractionArea.Center);
     }
 
     private void ContinueDrawing(Vector2 screenCoordinates)
@@ -64,16 +59,7 @@ public class RouteDrawingSession : IInitializable, IDisposable
         if (_currentShip == null)
             return;
 
-        if (!_screenToWorldConverter.TryGetWorldPosition(screenCoordinates, out Vector3 worldPosition))
-            return;
-
-        if (!_routeBuilder.TryGetLastPoint(out Vector3 lastPoint))
-            return;
-
-        if (!_routeValidator.IsValid(lastPoint, worldPosition, _currentShip))
-            return;
-
-        _routeBuilder.AddPoint(worldPosition);
+        _routeDraft.AddPoint(screenCoordinates, _currentShip);
     }
 
     private void FinishDrawing()
@@ -81,13 +67,13 @@ public class RouteDrawingSession : IInitializable, IDisposable
         if (_currentShip == null)
             return;
 
-        if (_routeBuilder.PointCount < MinCountPoints)
+        if (_routeDraft.PointCount < MinCountPoints)
         {
             CompleteSession();
             return;
         }
 
-        IReadOnlyList<Vector3> route = _routeBuilder.CopyRoute();
+        IReadOnlyList<Vector3> route = _routeDraft.CopyRoute();
         IReadOnlyList<Vector3> movementRoute = _routeProcessor.Process(route, _currentShip);
 
         _currentShip.ShipMovement.SetRoute(movementRoute);
@@ -99,7 +85,7 @@ public class RouteDrawingSession : IInitializable, IDisposable
 
     private void CompleteSession()
     {
-        _routeBuilder.Clear();
+        _routeDraft.Clear();
         _currentShip = null;
     }
 }

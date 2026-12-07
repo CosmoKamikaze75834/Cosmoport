@@ -14,6 +14,8 @@ public class RouteInstaller : MonoInstaller
         Container.Bind<RouteProcessor>().AsSingle();
         Container.Bind<ShipRouteRegistry>().AsSingle();
         Container.Bind<ShipDetector>().AsSingle();
+        Container.Bind<ShipSeparationChecker>().AsSingle();
+        Container.Bind<RouteDraft>().AsSingle();
 
         Container.BindInterfacesAndSelfTo<RouteDrawingSession>().AsSingle();
 

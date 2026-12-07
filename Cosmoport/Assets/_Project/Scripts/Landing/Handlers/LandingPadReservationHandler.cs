@@ -1,16 +1,14 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
 
-//управление жизненным циклом резервирования посадочной площадки.
 public class LandingPadReservationHandler : MonoBehaviour
 {
     private const int LastIndexOffset = 1;
 
     [SerializeField] private List<Ship> _ships;
 
-    private LandingPadDetector _landingPadDetector;
+    private LandingPadReservationService _reservationService;
     private RouteDrawingSession _routeDrawingSession;
 
     private void OnEnable()
@@ -29,23 +27,13 @@ public class LandingPadReservationHandler : MonoBehaviour
             ship.ShipMovement.MovementStopped -= OnMovementStopped;
     }
 
-    //резервация площадки
     private void OnRouteCompleted(Ship ship, IReadOnlyList<Vector3> route)
     {
         Vector3 endPoint = route[route.Count - LastIndexOffset];
 
-        LandingPad landingPad = _landingPadDetector.FindPad(endPoint);
-
-        if (landingPad == null)
-            return;
-
-        if (landingPad.ShipType != ship.ShipType)
-            return;
-
-        landingPad.Reserve(ship);
+        _reservationService.Reserve(ship, endPoint);
     }
 
-    //освобождение площадки
     private void OnMovementStopped(ShipMovement movement)
     {
         foreach (Ship ship in _ships)
@@ -53,27 +41,16 @@ public class LandingPadReservationHandler : MonoBehaviour
             if (ship.ShipMovement != movement)
                 continue;
 
-            ReleaseReservation(ship);
+            _reservationService.ReleaseReservation(ship);
 
             break;
         }
     }
 
-    public void ReleaseReservation(Ship ship)
-    {
-        LandingPad landingPad = _landingPadDetector.FindReservedPad(ship);
-
-        if (landingPad == null)
-            return;
-
-        landingPad.Release(ship);
-    }
-
     [Inject]
-    private void Construct(RouteDrawingSession routeDrawingSession, LandingPadDetector landingPadDetector)
+    private void Construct(RouteDrawingSession routeDrawingSession, LandingPadReservationService reservationService)
     {
         _routeDrawingSession = routeDrawingSession;
-        _landingPadDetector = landingPadDetector;
+        _reservationService = reservationService;
     }
-
 }

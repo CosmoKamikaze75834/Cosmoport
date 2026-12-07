@@ -7,7 +7,7 @@ public class TimeBoosterView : MonoBehaviour
 {
     [SerializeField] private Button _boosterButton;
     [SerializeField] private TMP_Text _boosterCountText;
-    [SerializeField] private GameObject _adIcon;
+    [SerializeField] private Image _adIcon;
 
     public event Action BoosterRequested;
 
@@ -27,7 +27,7 @@ public class TimeBoosterView : MonoBehaviour
 
         _boosterCountText.text = count.ToString();
         _boosterCountText.gameObject.SetActive(hasBoosters);
-        _adIcon.SetActive(!hasBoosters);
+        _adIcon.gameObject.SetActive(!hasBoosters);
     }
 
     private void OnBoosterClicked()

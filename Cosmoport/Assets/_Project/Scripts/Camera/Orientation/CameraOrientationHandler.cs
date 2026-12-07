@@ -12,19 +12,14 @@ public class CameraOrientationHandler : MonoBehaviour
 
     private void OnEnable()
     {
-        _screenOrientationDetector.ScreenSizeChanged += OnScreenSizeChanged;
+        _screenOrientationDetector.ScreenSizeChanged += ApplyOrientation;
 
         ApplyOrientation(_screenOrientationDetector.CurrentOrientation);
     }
 
     private void OnDisable()
     {
-        _screenOrientationDetector.ScreenSizeChanged -= OnScreenSizeChanged;
-    }
-
-    private void OnScreenSizeChanged(GameScreenOrientation orientation)
-    {
-        ApplyOrientation(orientation);
+        _screenOrientationDetector.ScreenSizeChanged -= ApplyOrientation;
     }
 
     private void ApplyOrientation(GameScreenOrientation orientation)

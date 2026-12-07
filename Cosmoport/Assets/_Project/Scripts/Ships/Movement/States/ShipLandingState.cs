@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class ShipLandingState : IState
+public class ShipLandingState : State
 {
     private const float PositionThreshold = 0.01f;
     private const float RotationThreshold = 0.1f;
@@ -31,7 +31,7 @@ public class ShipLandingState : IState
         _targetDirection = direction;
     }
 
-    public void Enter()
+    public override void Enter()
     {
         _isCompleted = false;
 
@@ -41,7 +41,7 @@ public class ShipLandingState : IState
             _targetRotation = _transform.rotation;
     }
 
-    public void Update()
+    public override void Update()
     {
         if (_isCompleted)
             return;
@@ -62,10 +62,5 @@ public class ShipLandingState : IState
 
             LandingCompleted?.Invoke();
         }
-    }
-
-    public void Exit()
-    {
-
     }
 }

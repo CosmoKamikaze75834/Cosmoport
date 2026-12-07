@@ -14,7 +14,7 @@ public class ShipRoutePreparer
             throw new ArgumentNullException(nameof(route));
 
         if (route.Count < MinRoutePoints)
-            throw new ArgumentException(nameof(route));
+            throw new ArgumentException("Route must contain at least two points.", nameof(route));
 
         return route[SecondPointIndex] - route[FirstPointIndex];
     }

@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class ShipRotationState : IState
+public class ShipRotationState : State
 {
     private const float RotationThreshold = 0.1f;
 
@@ -19,12 +19,12 @@ public class ShipRotationState : IState
         _shipRotator = shipRotator;
     }
 
-    public void Enter()
+    public override void Enter()
     {
         _shipRotator.TryCalculateTargetRotation(_direction, out _targetRotation);
     }
 
-    public void Update()
+    public override void Update()
     {
         _shipRotator.RotateTowards(_targetRotation);
 
@@ -35,11 +35,6 @@ public class ShipRotationState : IState
             _shipTransform.rotation = _targetRotation;
             RotationCompleted?.Invoke();
         }
-    }
-
-    public void Exit()
-    {
-
     }
 
     public void SetDirection(Vector3 direction)

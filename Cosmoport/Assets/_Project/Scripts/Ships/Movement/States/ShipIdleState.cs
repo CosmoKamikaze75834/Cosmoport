@@ -1,17 +1,4 @@
-public class ShipIdleState : IState
+public class ShipIdleState : State
 {
-    public void Enter()
-    {
 
-    }
-
-    public void Exit()
-    {
-
-    }
-
-    public void Update()
-    {
-
-    }
 }

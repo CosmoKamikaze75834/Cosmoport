@@ -1,14 +1,3 @@
-public class ShipLandedState : IState
+public class ShipLandedState : State
 {
-    public void Enter()
-    {
-    }
-
-    public void Exit()
-    {
-    }
-
-    public void Update()
-    {
-    }
 }

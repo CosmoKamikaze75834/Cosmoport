@@ -2,23 +2,22 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
 
-//обработка завершения маршрута
 public class ShipLandingHandler : MonoBehaviour
 {
     [SerializeField] private List<Ship> _ships;
 
-    private LandingPadReservationHandler _reservationHandler;
+    private LandingPadReservationService _reservationService;
     private LandingValidator _landingValidator;
 
     private void OnEnable()
     {
-        foreach (var ship in _ships)
+        foreach (Ship ship in _ships)
             ship.ShipMovement.MovementCompleted += OnMovementCompleted;
     }
 
     private void OnDisable()
     {
-        foreach (var ship in _ships)
+        foreach (Ship ship in _ships)
             ship.ShipMovement.MovementCompleted -= OnMovementCompleted;
     }
 
@@ -35,18 +34,16 @@ public class ShipLandingHandler : MonoBehaviour
                 landingPad.Occupy(ship);
             }
             else
-            {
-                _reservationHandler.ReleaseReservation(ship);
-            }
+                _reservationService.ReleaseReservation(ship);
 
             break;
         }
     }
 
     [Inject]
-    private void Construct(LandingValidator landingValidator, LandingPadReservationHandler landingPadReservationHandler)
+    private void Construct(LandingValidator landingValidator, LandingPadReservationService reservationService)
     {
         _landingValidator = landingValidator;
-        _reservationHandler = landingPadReservationHandler;
+        _reservationService = reservationService;
     }
 }

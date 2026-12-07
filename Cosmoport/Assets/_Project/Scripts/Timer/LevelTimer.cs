@@ -4,8 +4,11 @@ using Zenject;
 
 public class LevelTimer : ITickable
 {
-    private float _initialTime; //начальное время уровня, например 120 секунд.
-    private float _remainingTime;//текущее оставшееся время.
+    private const float MinRemainingTime = 0f;
+    private const float MinTimeValue = 0f;
+
+    private float _initialTime; 
+    private float _remainingTime;
 
     private LevelTimerState _state = LevelTimerState.NotStarted;
 
@@ -14,17 +17,16 @@ public class LevelTimer : ITickable
     public LevelTimerState State => _state;
 
     public event Action<float> TimeChanged;
-    public event Action TimeExpired;//время истекло
+    public event Action TimeExpired;
 
-    //обратный отчёт
     public void Tick()
     {
         if (_state != LevelTimerState.Running)
             return;
 
-        _remainingTime = Mathf.Max(0f, _remainingTime - Time.deltaTime);
+        _remainingTime = Mathf.Max(MinRemainingTime, _remainingTime - Time.deltaTime);
 
-        if (_remainingTime <= 0f)
+        if (_remainingTime <= MinRemainingTime)
             _state = LevelTimerState.Expired;
 
         TimeChanged?.Invoke(_remainingTime);
@@ -33,10 +35,9 @@ public class LevelTimer : ITickable
             TimeExpired?.Invoke();
     }
 
-    //	Запуск таймера
     public void Start(float initialTime)
     {
-        if (initialTime <= 0f)
+        if (initialTime <= MinTimeValue)
             throw new ArgumentOutOfRangeException(nameof(initialTime));
 
         _initialTime = initialTime;
@@ -47,7 +48,6 @@ public class LevelTimer : ITickable
         TimeChanged?.Invoke(_remainingTime);
     }
 
-    //Приостановка обратного отсчёта
     public void Pause()
     {
         if (_state != LevelTimerState.Running)
@@ -56,7 +56,6 @@ public class LevelTimer : ITickable
         _state = LevelTimerState.Paused;
     }
 
-    //Возобновление обратного отсчёта
     public void Resume()
     {
         if (_state != LevelTimerState.Paused)
@@ -65,7 +64,6 @@ public class LevelTimer : ITickable
         _state = LevelTimerState.Running;
     }
 
-    //Остановка таймера
     public void Stop()
     {
         if (_state != LevelTimerState.Running && _state != LevelTimerState.Paused)
@@ -74,13 +72,12 @@ public class LevelTimer : ITickable
         _state = LevelTimerState.Stopped;
     }
 
-    //Добавление дополнительного времениы
     public void AddTime(float seconds)
     {
         if (_state != LevelTimerState.Running)
             return;
 
-        if (seconds <= 0f)
+        if (seconds <= MinTimeValue)
             throw new ArgumentOutOfRangeException(nameof(seconds));
 
         _remainingTime += seconds;

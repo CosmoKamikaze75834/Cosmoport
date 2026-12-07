@@ -43,7 +43,7 @@ public class ShipMovement : MonoBehaviour
 
     private void Update()
     {
-        if(_movementBlocker.IsBlocked)
+        if (_movementBlocker.IsBlocked)
             return;
 
         _stateMachine.Update();
@@ -51,6 +51,9 @@ public class ShipMovement : MonoBehaviour
 
     public void SetRoute(IReadOnlyList<Vector3> route)
     {
+        if (CanReceiveRoute == false)
+            return;
+
         Vector3 direction = _routePreparer.GetInitialDirection(route);
 
         _movingState.SetRoute(route);
@@ -64,16 +67,14 @@ public class ShipMovement : MonoBehaviour
         if (!_stateMachine.IsCurrentState(ShipStateType.Rotation) && !_stateMachine.IsCurrentState(ShipStateType.Moving))
             return;
 
-        _stateMachine.ChangeState(ShipStateType.Idle);
-
-        _movingState.ClearRoute();
+        ResetMovement();
 
         MovementStopped?.Invoke(this);
     }
 
     public void StartLanding(Vector3 position, Vector3 direction)
     {
-        if (!CanReceiveRoute)
+        if (CanReceiveRoute == false)
             return;
 
         _landingState.SetTarget(position, direction);
@@ -104,9 +105,7 @@ public class ShipMovement : MonoBehaviour
 
     private void OnMovementCompleted()
     {
-        _stateMachine.ChangeState(ShipStateType.Idle);
-
-        _movingState.ClearRoute();
+        ResetMovement();
 
         MovementCompleted?.Invoke(this);
     }
@@ -120,6 +119,13 @@ public class ShipMovement : MonoBehaviour
     {
         _stateMachine.ChangeState(ShipStateType.Landed);
         LandingCompleted?.Invoke(this);
+    }
+
+    private void ResetMovement()
+    {
+        _stateMachine.ChangeState(ShipStateType.Idle);
+
+        _movingState.ClearRoute();
     }
 
     [Inject]

@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-//поиск конкретно площадки
 public class LandingPadDetector : MonoBehaviour
 {
     [SerializeField] private List<LandingPad> _landingPads;
@@ -11,9 +10,7 @@ public class LandingPadDetector : MonoBehaviour
         foreach (LandingPad pad in _landingPads)
         {
             if (pad.LandingArea.ContainsPoint(endPoint))
-            {
                 return pad;
-            }
         }
 
         return null;

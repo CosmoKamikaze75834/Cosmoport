@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ShipMovingState : IState
+public class ShipMovingState : State
 {
     private const int FirstTargetPointIndex = 1;
 
@@ -31,12 +31,7 @@ public class ShipMovingState : IState
         _targetPointIndex = FirstTargetPointIndex;
     }
 
-    public void Enter()
-    {
-
-    }
-
-    public void Update()
+    public override void Update()
     {
         if (_route == null || _targetPointIndex >= _route.Count)
             return;
@@ -49,11 +44,6 @@ public class ShipMovingState : IState
         RouteProgressed?.Invoke(_shipTransform.position, _targetPointIndex);
 
         CheckTargetReached(targetPoint);
-    }
-
-    public void Exit()
-    {
-
     }
 
     public void ClearRoute()

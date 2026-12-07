@@ -1,5 +1,4 @@
 using System;
-using UnityEngine;
 using Zenject;
 
 public class LevelSession : IInitializable, IDisposable
@@ -7,30 +6,26 @@ public class LevelSession : IInitializable, IDisposable
     private readonly LevelTimer _levelTimer;
     private readonly LevelStateMachineFactory _stateMachineFactory;
 
-    private readonly GameplayInputBlocker _inputBlocker;
-    private readonly ShipMovementBlocker _shipMovementBlocker;
     private readonly LevelVictoryChecker _victoryChecker;
     private readonly LevelDefeatChecker _defeatChecker;
 
     private StateMachine<LevelStateType> _stateMachine;
 
-    public event Action <LevelStateType> StateChanged;
+    public event Action<LevelStateType> StateChanged;
 
     [Inject]
-    public LevelSession(LevelTimer levelTimer, LevelStateMachineFactory stateMachineFactory, GameplayInputBlocker inputBlocker, 
-        ShipMovementBlocker shipMovementBlocker, LevelVictoryChecker victoryChecker, LevelDefeatChecker defeatChecker)
+    public LevelSession(LevelTimer levelTimer, LevelStateMachineFactory stateMachineFactory, 
+        LevelVictoryChecker victoryChecker, LevelDefeatChecker defeatChecker)
     {
         _levelTimer = levelTimer;
         _stateMachineFactory = stateMachineFactory;
-        _inputBlocker = inputBlocker;
-        _shipMovementBlocker = shipMovementBlocker;
         _victoryChecker = victoryChecker;
         _defeatChecker = defeatChecker;
     }
 
     public void Initialize()
     {
-        _stateMachine = _stateMachineFactory.Create(_levelTimer, _inputBlocker, _shipMovementBlocker);
+        _stateMachine = _stateMachineFactory.Create(_levelTimer);
         ChangeState(LevelStateType.Preparing);
 
         _victoryChecker.VictoryAchieved += OnVictoryAchieved;
@@ -43,10 +38,9 @@ public class LevelSession : IInitializable, IDisposable
         _defeatChecker.DefeatOccurred -= OnDefeatOccurred;
     }
 
-    // запускаем уровень
     public bool StartLevel(float initialTime)
     {
-        if (!_stateMachine.IsCurrentState(LevelStateType.Preparing))
+        if (_stateMachine.IsCurrentState(LevelStateType.Preparing) == false)
             return false;
 
         _levelTimer.Start(initialTime);
@@ -58,7 +52,7 @@ public class LevelSession : IInitializable, IDisposable
 
     public bool Pause()
     {
-        if (!_stateMachine.IsCurrentState(LevelStateType.Playing))
+        if (_stateMachine.IsCurrentState(LevelStateType.Playing) == false)
             return false;
 
         ChangeState(LevelStateType.Paused);
@@ -68,7 +62,7 @@ public class LevelSession : IInitializable, IDisposable
 
     public bool Resume()
     {
-        if (!_stateMachine.IsCurrentState(LevelStateType.Paused))
+        if (_stateMachine.IsCurrentState(LevelStateType.Paused) == false)
             return false;
 
         ChangeState(LevelStateType.Playing);
@@ -78,7 +72,7 @@ public class LevelSession : IInitializable, IDisposable
 
     private void OnVictoryAchieved()
     {
-        if (!_stateMachine.IsCurrentState(LevelStateType.Playing))
+        if (_stateMachine.IsCurrentState(LevelStateType.Playing) == false)
             return;
 
         ChangeState(LevelStateType.Victory);
@@ -86,7 +80,7 @@ public class LevelSession : IInitializable, IDisposable
 
     private void OnDefeatOccurred()
     {
-        if (!_stateMachine.IsCurrentState(LevelStateType.Playing))
+        if (_stateMachine.IsCurrentState(LevelStateType.Playing) == false)
             return;
 
         ChangeState(LevelStateType.Defeat);

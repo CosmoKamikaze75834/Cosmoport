@@ -1,6 +1,5 @@
 using Zenject;
 
-//отвечает за применение бустера на текущем уровне
 public class TimeBooster
 {
     private const float AdditionalTime = 10f;

@@ -1,6 +1,5 @@
 using UnityEngine;
 
-//конкретное посадочное место
 public class LandingPad : MonoBehaviour
 {
     [SerializeField] private ShipType _shipType;
@@ -18,7 +17,6 @@ public class LandingPad : MonoBehaviour
         return ship != null && _landingPadState == LandingPadState.Reserved && _reservedShip == ship;
     }
 
-    //резервация
     public void Reserve(Ship ship)
     {
         if (ship == null)
@@ -31,7 +29,6 @@ public class LandingPad : MonoBehaviour
         _landingPadState = LandingPadState.Reserved;
     }
 
-    //становится свободной
     public void Release(Ship ship)
     {
         if(IsReservedFor(ship) == false)
@@ -42,12 +39,13 @@ public class LandingPad : MonoBehaviour
         _landingPadState = LandingPadState.Free;
     }
 
-    //становится занятой
     public void Occupy(Ship ship)
     {
-        if (!IsReservedFor(ship))
+        if (IsReservedFor(ship) == false)
             return;
 
         _landingPadState = LandingPadState.Occupied;
+
+        _reservedShip = null;
     }
 }
