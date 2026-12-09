@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b01e12863aaa3d544a644ffad13985dc, type: 3}
-  m_Name: LevelGeneration ConfigSO1
+  m_Name: LevelGenerationConfigSO1
   m_EditorClassIdentifier: 
   _availableTemplates:
   - {fileID: 7826289961833277851, guid: 2665bf9943a5fcb44a10bbecad5a4f56, type: 3}
