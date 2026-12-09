@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed66d72c2b227cf4093b78a0d43546f6, type: 3}
+  m_Name: LevelObjectCatalogSO1
+  m_EditorClassIdentifier: 
+  _ships:
+  - {fileID: 5428331054134542029, guid: 82c40dd30b5fab243a91197df8905c6d, type: 3}
+  - {fileID: 2225687796815153396, guid: d016ae7911460f4408ae05074950102f, type: 3}
+  - {fileID: 4307853904505915902, guid: 82236559a862a714db9e158a7f5e91dd, type: 3}
+  - {fileID: 4613631432190324223, guid: 96341e4736dd92741b97fdf0fde83db4, type: 3}
+  _landingPads:
+  - {fileID: 1385947632500907020, guid: e578038ced03bd9468bd58cd8d4fcb10, type: 3}
+  - {fileID: 7621362528357388764, guid: 185c60910852d5946b5c807a4c8f095a, type: 3}
+  - {fileID: 4660572903426439583, guid: b0beb01518ab8f349ae34eee5968c151, type: 3}
+  - {fileID: 1250094101690631275, guid: cd350c6287b49f54ba5b331094659658, type: 3}
+  _obstacles:
+  - {fileID: 8006444984693348352, guid: 241ee07acd84c724f80f12c4d6ae2774, type: 3}
+  - {fileID: 4139444919732789438, guid: 50205282b49e3314cbadc646c024e84e, type: 3}

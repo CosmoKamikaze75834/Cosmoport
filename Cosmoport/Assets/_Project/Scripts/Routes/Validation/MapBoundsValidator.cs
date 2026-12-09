@@ -1,18 +1,17 @@
 using UnityEngine;
 
-
-[RequireComponent(typeof(BoxCollider))]
+[RequireComponent(typeof(MapBounds))]
 public class MapBoundsValidator : MonoBehaviour, IRouteConstraint
 {
-    private BoxCollider _collider;
+    private MapBounds _mapBounds;
 
     private void Awake()
     {
-        _collider = GetComponent<BoxCollider>();
+        _mapBounds = GetComponent<MapBounds>();
     }
 
     public bool IsValid(Vector3 lastPointRoute, Vector3 newPoint, Ship ship)
     {
-        return _collider.bounds.Contains(newPoint);
+        return _mapBounds.Contains(newPoint);
     }
 }

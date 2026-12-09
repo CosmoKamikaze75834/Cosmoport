@@ -131,7 +131,7 @@ TextureImporter:
         width: 859
         height: 831
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -139,27 +139,6 @@ TextureImporter:
       bones: []
       spriteID: db4b565e66f5fec49883f0bdf8eec120
       internalID: -519495235
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ButtonSettings_13
-      rect:
-        serializedVersion: 2
-        x: 162
-        y: 780
-        width: 4
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f040444aea155d04da0911c2ae7c9a87
-      internalID: 526324542
       vertices: []
       indices: 
       edges: []
