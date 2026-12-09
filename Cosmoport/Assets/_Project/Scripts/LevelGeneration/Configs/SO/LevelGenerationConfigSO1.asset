@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: LevelGenerationConfigSO1
   m_EditorClassIdentifier: 
   _availableTemplates:
-  - {fileID: 7826289961833277851, guid: 2665bf9943a5fcb44a10bbecad5a4f56, type: 3}
+  - {fileID: 4855222172054861099, guid: 5f0494a842868aa44836d8787d31f0c9, type: 3}
   _shipCountRange: {x: 1, y: 20}
   _obstacleCountRange: {x: 0, y: 20}
   _hasTimeLimit: 1

@@ -225,6 +225,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 172994368835840731, guid: 2665bf9943a5fcb44a10bbecad5a4f56, type: 3}
+      propertyPath: m_Size.x
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 172994368835840731, guid: 2665bf9943a5fcb44a10bbecad5a4f56, type: 3}
+      propertyPath: m_Size.y
+      value: 15.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 172994368835840731, guid: 2665bf9943a5fcb44a10bbecad5a4f56, type: 3}
+      propertyPath: m_Size.z
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 620216471009993249, guid: 2665bf9943a5fcb44a10bbecad5a4f56, type: 3}
       propertyPath: m_Name
       value: MapTemplate_Test
