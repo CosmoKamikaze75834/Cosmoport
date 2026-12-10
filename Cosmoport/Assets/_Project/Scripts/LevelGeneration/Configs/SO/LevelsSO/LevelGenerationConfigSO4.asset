@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b01e12863aaa3d544a644ffad13985dc, type: 3}
+  m_Name: LevelGenerationConfigSO4
+  m_EditorClassIdentifier: 
+  _template: {fileID: 7826289961833277851, guid: 66ec5fe55aaeb114e9b45587d3315c59, type: 3}
+  _levelNumbers: 0a0000000b0000000c0000000e0000000f0000001800000019000000
+  _shipCountRange: {x: 7, y: 9}
+  _obstacleCountRange: {x: 3, y: 5}
+  _hasTimeLimit: 1
+  _timeLimit: 120
