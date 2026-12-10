@@ -54,7 +54,6 @@ public class MapSpriteFitter: EditorWindow
         PrefabUtility.RecordPrefabInstancePropertyModifications(mapTransform);
         EditorUtility.SetDirty(mapTransform);
         EditorSceneManager.MarkSceneDirty(target.gameObject.scene);
-        Debug.Log($"Fitted {target.name} Map. Scale: {scale}; Position: {mapTransform.localPosition}.", target);
     }
 
     private static Bounds CalculateRequiredBounds(BoxCollider box, Transform referenceRoot, Transform targetRoot, Transform map)
