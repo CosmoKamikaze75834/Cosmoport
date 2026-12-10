@@ -53,6 +53,8 @@ public class MapSpawnPointVisualizerWindow : EditorWindow
 
         if (EditorGUI.EndChangeCheck())
             SceneView.RepaintAll();
+
+        DrawSceneOrientationButtons();
     }
 
     private void OnSceneGUI(SceneView sceneView)
@@ -106,5 +108,43 @@ public class MapSpawnPointVisualizerWindow : EditorWindow
 
         if (SpawnObjectGeometryReader.TryGetObstacleBounds(_objectCatalog.Obstacles, out Bounds bounds))
             MapSpawnPointVisualizer.DrawObstaclePoints(_targetTemplate.ObstaclePoints, bounds);
+    }
+
+    private void DrawSceneOrientationButtons()
+    {
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Scene Orientation", EditorStyles.boldLabel);
+
+        bool canChangeOrientation = HasValidTarget() && _targetTemplate.Map != null;
+
+        using (new EditorGUI.DisabledScope(canChangeOrientation == false))
+        {
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                if (GUILayout.Button("Horizontal View"))
+                    SetSceneOrientation(true);
+
+                if (GUILayout.Button("Vertical View"))
+                    SetSceneOrientation(false);
+            }
+        }
+    }
+
+    private void SetSceneOrientation(bool horizontal)
+    {
+        SceneView sceneView = SceneView.lastActiveSceneView;
+
+        if (sceneView == null)
+            return;
+
+        Transform mapTransform = _targetTemplate.Map.transform;
+
+        Vector3 screenUp = horizontal ? mapTransform.up : mapTransform.right;
+
+        Quaternion rotation = Quaternion.LookRotation(Vector3.down, screenUp);
+
+        sceneView.in2DMode = false;
+        sceneView.LookAt(sceneView.pivot, rotation, sceneView.size, true, true);
+        sceneView.Repaint();
     }
 }
