@@ -5,18 +5,19 @@ using Random = UnityEngine.Random;
 
 public class ShipGenerator
 {
-    private const int FirstIndex = 0;
-    private const int EmptyCount = 0;
-
     private const float PositionTolerance = 0.001f;
-    private const float MinRotationAngle = 0f;
-    private const float MaxRotationAngle = 360f;
 
     private readonly LevelObjectCatalog _objectCatalog;
+    private readonly PlacementPointSelector _pointSelector;
+    private readonly RandomPrefabSelector _prefabSelector;
+    private readonly SpawnRotationGenerator _rotationGenerator;
 
-    public ShipGenerator(LevelObjectCatalog objectCatalog)
+    public ShipGenerator(LevelObjectCatalog objectCatalog, PlacementPointSelector pointSelector, RandomPrefabSelector prefabSelector, SpawnRotationGenerator rotationGenerator)
     {
         _objectCatalog = objectCatalog;
+        _pointSelector = pointSelector;
+        _prefabSelector = prefabSelector;
+        _rotationGenerator = rotationGenerator;
     }
 
     public List<ShipSpawnData> Generate(LevelTemplate template, IReadOnlyList<LandingPadSpawnData> landingPads)
@@ -36,20 +37,12 @@ public class ShipGenerator
 
             Vector3 position = template.transform.InverseTransformPoint(spawnPoint.position);
 
-            Quaternion rotation = GenerateSpawnRotation(template, prefab);
+            Quaternion rotation = _rotationGenerator.Generate(template, prefab.transform.rotation);
 
             spawnData.Add(new ShipSpawnData(prefab, position, rotation));
         }
 
         return spawnData;
-    }
-
-    private Quaternion GenerateSpawnRotation(LevelTemplate template, Ship prefab)
-    {
-        float angle = Random.Range(MinRotationAngle, MaxRotationAngle);
-        Quaternion worldRotation = Quaternion.AngleAxis(angle, Vector3.up) * prefab.transform.rotation;
-
-        return Quaternion.Inverse(template.transform.rotation) * worldRotation;
     }
 
     private Ship SelectShipPrefab(ShipType shipType)
@@ -62,12 +55,7 @@ public class ShipGenerator
                 matchingPrefabs.Add(prefab);
         }
 
-        if (matchingPrefabs.Count == EmptyCount)
-            throw new InvalidOperationException($"No ship prefab found for type {shipType}.");
-
-        int randomIndex = Random.Range(FirstIndex, matchingPrefabs.Count);
-
-        return matchingPrefabs[randomIndex];
+        return _prefabSelector.Select(matchingPrefabs);
     }
 
     private bool IsMatchingPadPosition(Vector3 position, ShipType shipType, IReadOnlyList<LandingPadSpawnData> landingPads)
@@ -93,11 +81,6 @@ public class ShipGenerator
                 validPoints.Add(point);
         }
 
-        if (validPoints.Count == EmptyCount)
-            return null;
-
-        int randomIndex = Random.Range(FirstIndex, validPoints.Count);
-
-        return validPoints[randomIndex];
+        return _pointSelector.SelectPoint(validPoints);
     }
 }

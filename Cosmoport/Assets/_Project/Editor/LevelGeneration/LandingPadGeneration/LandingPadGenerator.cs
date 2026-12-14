@@ -1,19 +1,20 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 public class LandingPadGenerator
 {
-    private const int FirstIndex = 0;
-    private const int MinLandingPadCount = 0;
     private const int EmptyCollectionCount = 0;
 
     private readonly LevelObjectCatalog _objectCatalog;
+    private readonly PlacementPointSelector _pointSelector;
+    private readonly RandomPrefabSelector _prefabSelector;
 
-    public LandingPadGenerator(LevelObjectCatalog objectCatalog)
+    public LandingPadGenerator(LevelObjectCatalog objectCatalog, PlacementPointSelector pointSelector, RandomPrefabSelector prefabSelector)
     {
         _objectCatalog = objectCatalog;
+        _pointSelector = pointSelector;
+        _prefabSelector = prefabSelector;
     }
 
     public List<LandingPadSpawnData> Generate(LevelGenerationPreparationResult preparationResult)
@@ -21,38 +22,9 @@ public class LandingPadGenerator
         LevelTemplate template = preparationResult.Template;
         int landingPadCount = preparationResult.Parameters.ShipCount;
 
-        List<Transform> selectedPoints = SelectPlacementPoints(template.LandingPadPoints, landingPadCount);
+        List<Transform> selectedPoints = _pointSelector.SelectPoints(template.LandingPadPoints, landingPadCount);
 
         return BuildSpawnData(template, selectedPoints, _objectCatalog.LandingPads);
-    }
-
-    private List<Transform> SelectPlacementPoints(IReadOnlyList<Transform> availablePoints, int landingPadCount)
-    {
-        if (landingPadCount < MinLandingPadCount)
-            throw new ArgumentOutOfRangeException(nameof(landingPadCount));
-
-        if (availablePoints.Count < landingPadCount)
-            throw new InvalidOperationException("Not enough landing pad placement points.");
-
-        List<Transform> remainingPoints = new List<Transform>(availablePoints);
-        List<Transform> selectedPoints = new List<Transform>();
-
-        while (selectedPoints.Count < landingPadCount)
-        {
-            int randomIndex = Random.Range(FirstIndex, remainingPoints.Count);
-
-            selectedPoints.Add(remainingPoints[randomIndex]);
-            remainingPoints.RemoveAt(randomIndex);
-        }
-
-        return selectedPoints;
-    }
-
-    private LandingPad SelectRandomPrefab(IReadOnlyList<LandingPad> availablePrefabs)
-    {
-        int randomIndex = Random.Range(FirstIndex, availablePrefabs.Count);
-
-        return availablePrefabs[randomIndex];
     }
 
     private List<LandingPadSpawnData> BuildSpawnData(LevelTemplate template, IReadOnlyList<Transform> selectedPoints, IReadOnlyList<LandingPad> availablePrefabs)
@@ -64,7 +36,7 @@ public class LandingPadGenerator
 
         foreach (Transform point in selectedPoints)
         {
-            LandingPad prefab = SelectRandomPrefab(availablePrefabs);
+            LandingPad prefab = _prefabSelector.Select(availablePrefabs);
             Vector3 position = template.transform.InverseTransformPoint(point.position);
 
             spawnData.Add(new LandingPadSpawnData(prefab, position));
