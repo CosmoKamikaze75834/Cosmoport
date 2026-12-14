@@ -6,6 +6,13 @@ public class ShipBoundsValidator : ILevelBoundsValidator
     private const int CirclePointCount = 16;
     private const float FullCircleAngle = 360f;
 
+    private readonly ShipCollisionCenterCalculator _centerCalculator;
+
+    public ShipBoundsValidator(ShipCollisionCenterCalculator centerCalculator)
+    {
+        _centerCalculator = centerCalculator;
+    }
+
     public bool Validate(LevelGenerationContext context)
     {
         foreach (ShipSpawnData ship in context.Ships)
@@ -19,17 +26,10 @@ public class ShipBoundsValidator : ILevelBoundsValidator
 
     private bool ValidateShip(LevelTemplate template, ShipSpawnData ship)
     {
-        ShipCollisionArea collisionArea = ship.Prefab.CollisionArea;
+        Vector3 center = _centerCalculator.Calculate(template, ship);
+        float radius = ship.Prefab.CollisionArea.Radius;
 
-        Vector3 worldPosition = template.transform.TransformPoint(ship.Position);
-        Quaternion worldRotation = template.transform.rotation * ship.Rotation;
-
-        Vector3 centerOffset = collisionArea.transform.position - ship.Prefab.transform.position;
-        Quaternion rotationOffset = worldRotation * Quaternion.Inverse(ship.Prefab.transform.rotation);
-
-        Vector3 center = worldPosition + rotationOffset * centerOffset;
-
-        return ValidateCircle(template.MapBounds, center, collisionArea.Radius);
+        return ValidateCircle(template.MapBounds, center, radius);
     }
 
     private bool ValidateCircle(MapBounds mapBounds, Vector3 center, float radius)
