@@ -4,11 +4,13 @@ public class ShipObstacleOverlapValidator : IObjectOverlapValidator
 {
     private readonly ShipObstacleDistanceCalculator _distanceCalculator;
     private readonly ObjectPairChecker _objectPairChecker;
+    private readonly CircleBoxDistanceCalculator _boxDistanceCalculator;
 
-    public ShipObstacleOverlapValidator(ShipObstacleDistanceCalculator distanceCalculator, ObjectPairChecker objectPairChecker)
+    public ShipObstacleOverlapValidator(ShipObstacleDistanceCalculator distanceCalculator, ObjectPairChecker objectPairChecker, CircleBoxDistanceCalculator boxDistanceCalculator)
     {
         _distanceCalculator = distanceCalculator;
         _objectPairChecker = objectPairChecker;
+        _boxDistanceCalculator = boxDistanceCalculator;
     }
 
     public bool Validate(LevelGenerationContext context)
@@ -21,9 +23,6 @@ public class ShipObstacleOverlapValidator : IObjectOverlapValidator
         Vector3 offset = _distanceCalculator.CalculateOffset(template, ship, obstacle);
         float radius = ship.Prefab.CollisionArea.Radius;
 
-        float squaredDistance = offset.sqrMagnitude;
-        float squaredRadius = radius * radius;
-
-        return squaredDistance <= squaredRadius;
+        return _boxDistanceCalculator.HasOverlap(offset, radius);
     }
 }

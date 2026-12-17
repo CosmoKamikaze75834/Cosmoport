@@ -30,4 +30,12 @@ public class CircleBoxDistanceCalculator
 
         return localCenter - closestPoint;
     }
+
+    public bool HasOverlap(Vector3 offset, float radius)
+    {
+        float squaredDistance = offset.sqrMagnitude;
+        float squaredRadius = radius * radius;
+
+        return squaredDistance <= squaredRadius;
+    }
 }

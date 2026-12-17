@@ -47,7 +47,7 @@ public class BoxColliderGeometryCalculator
         return geometries;
     }
 
-    private bool TryCalculateLandingPadGeometry(LevelTemplate template, LandingPadSpawnData landingPad, out BoxColliderGeometry geometry)
+    public bool TryCalculateLandingPadGeometry(LevelTemplate template, LandingPadSpawnData landingPad, out BoxColliderGeometry geometry)
     {
         geometry = null;
 

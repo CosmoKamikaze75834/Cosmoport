@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ca7f0e16164b324e975ce25e258b827, type: 3}
   m_Name: ObjectDistanceConfigSO
   m_EditorClassIdentifier: 
-  _minShipObstacleDistance: 0
-  _minLandingPadObstacleDistance: 0
+  _minShipObstacleDistance: 0.5
+  _minLandingPadObstacleDistance: 1
