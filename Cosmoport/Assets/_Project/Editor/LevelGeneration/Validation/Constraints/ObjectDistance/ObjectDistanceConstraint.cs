@@ -1,11 +1,22 @@
-using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 
 public class ObjectDistanceConstraint : ILevelGenerationConstraint
 {
+    private readonly IReadOnlyList<IObjectDistanceValidator> _validators;
+
+    public ObjectDistanceConstraint(IReadOnlyList<IObjectDistanceValidator> validators)
+    {
+        _validators = validators;
+    }
+
     public bool Validate(LevelGenerationContext context)
     {
-        throw new System.NotImplementedException();
+        foreach (IObjectDistanceValidator validator in _validators)
+        {
+            if (validator.Validate(context) == false)
+                return false;
+        }
+
+        return true;
     }
 }

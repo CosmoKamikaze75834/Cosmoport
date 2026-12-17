@@ -1,9 +1,9 @@
-using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 
 public class LandingPadObstacleDistanceValidator : IObjectDistanceValidator
 {
+    private const float DistanceTolerance = 0.00001f;
+
     private readonly BoxColliderGeometryCalculator _boxGeometryCalculator;
     private readonly ObjectPairChecker _objectPairChecker;
     private readonly BoxDistanceCalculator _distanceCalculator;
@@ -32,6 +32,6 @@ public class LandingPadObstacleDistanceValidator : IObjectDistanceValidator
         float actualDistance = _distanceCalculator.Calculate(landingPadGeometry, obstacleGeometry);
         float minDistance = _distanceConfig.MinLandingPadObstacleDistance;
 
-        return actualDistance < minDistance;
+        return actualDistance + DistanceTolerance < minDistance;
     }
 }
