@@ -8,7 +8,10 @@ public class MapBounds : MonoBehaviour
     {
         foreach (BoxCollider collider in _colliders)
         {
-            Vector3 localPoint = collider.transform.InverseTransformPoint(point);
+            Vector3 worldCenter = collider.transform.TransformPoint(collider.center);
+            Vector3 planarPoint = new Vector3(point.x, worldCenter.y, point.z);
+
+            Vector3 localPoint = collider.transform.InverseTransformPoint(planarPoint);
             Bounds localBounds = new Bounds(collider.center, collider.size);
 
             if (localBounds.Contains(localPoint))

@@ -23,6 +23,7 @@ public class LandingPadBoundsValidator : ILevelBoundsValidator
     public bool ValidateLandingPad(LevelTemplate template, LandingPadSpawnData landingPad)
     {
         Transform prefabTransform = landingPad.Prefab.transform;
+
         if (landingPad.Prefab.LandingArea.TryGetComponent(out BoxCollider collider) == false)
             return false;
 
