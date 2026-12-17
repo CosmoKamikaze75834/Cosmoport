@@ -15,6 +15,12 @@ public class PlacementPointSelector
 
     public Transform SelectPoint(IReadOnlyList<Transform> availablePoints)
     {
+        if (availablePoints == null)
+            throw new ArgumentNullException(nameof(availablePoints));
+
+        if (availablePoints.Count == MinPointCount)
+            return null;
+
         return _randomElementSelector.Select(availablePoints);
     }
 
@@ -25,12 +31,12 @@ public class PlacementPointSelector
         List<Transform> remainingPoints = new List<Transform>(availablePoints);
         List<Transform> selectedPoints = new List<Transform>();
 
-        while (selectedPoints.Count < pointCount)
+        for (int i = 0; i < pointCount; i++)
         {
-            Transform point = SelectPoint(remainingPoints);
+            Transform selectedPoint = SelectPoint(remainingPoints);
 
-            selectedPoints.Add(point);
-            remainingPoints.Remove(point);
+            selectedPoints.Add(selectedPoint);
+            remainingPoints.Remove(selectedPoint);
         }
 
         return selectedPoints;
@@ -41,10 +47,10 @@ public class PlacementPointSelector
         if (availablePoints == null)
             throw new ArgumentNullException(nameof(availablePoints));
 
-        if (pointCount < MinPointCount)
+        if (pointCount < 0)
             throw new ArgumentOutOfRangeException(nameof(pointCount));
 
-        if (availablePoints.Count < pointCount)
-            throw new InvalidOperationException("Not enough placement points.");
+        if (pointCount > availablePoints.Count)
+            throw new InvalidOperationException("Not enough available points.");
     }
 }

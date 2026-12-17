@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 285884790425848008, guid: ac7f65ad81baec24dbace38cccd689c9, type: 3}
       propertyPath: m_Name
-      value: Landing location Variant
+      value: BlueLandingPad
       objectReference: {fileID: 0}
     - target: {fileID: 5166836254608199084, guid: ac7f65ad81baec24dbace38cccd689c9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -71,6 +71,10 @@ PrefabInstance:
     - target: {fileID: 7474760152513395447, guid: ac7f65ad81baec24dbace38cccd689c9, type: 3}
       propertyPath: m_Center.z
       value: -0.1924417
+      objectReference: {fileID: 0}
+    - target: {fileID: 7713958232528297550, guid: ac7f65ad81baec24dbace38cccd689c9, type: 3}
+      propertyPath: _shipType
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7932113535519920510, guid: ac7f65ad81baec24dbace38cccd689c9, type: 3}
       propertyPath: m_Sprite
