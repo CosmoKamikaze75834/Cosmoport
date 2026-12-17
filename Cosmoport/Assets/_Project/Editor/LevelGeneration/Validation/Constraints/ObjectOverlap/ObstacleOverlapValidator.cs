@@ -2,9 +2,9 @@ public class ObstacleOverlapValidator: IObjectOverlapValidator
 {
     private readonly BoxColliderGeometryCalculator _boxGeometryCalculator;
     private readonly BoxOverlapChecker _boxOverlapChecker;
-    private readonly ObjectPairOverlapChecker _pairOverlapChecker;
+    private readonly ObjectPairChecker _pairOverlapChecker;
 
-    public ObstacleOverlapValidator(BoxColliderGeometryCalculator boxGeometryCalculator, BoxOverlapChecker boxOverlapChecker, ObjectPairOverlapChecker pairOverlapChecker)
+    public ObstacleOverlapValidator(BoxColliderGeometryCalculator boxGeometryCalculator, BoxOverlapChecker boxOverlapChecker, ObjectPairChecker pairOverlapChecker)
     {
         _boxGeometryCalculator = boxGeometryCalculator;
         _boxOverlapChecker = boxOverlapChecker;
@@ -13,7 +13,7 @@ public class ObstacleOverlapValidator: IObjectOverlapValidator
 
     public bool Validate(LevelGenerationContext context)
     {
-        return _pairOverlapChecker.HasOverlap(context.Obstacles, (first, second) => 
+        return _pairOverlapChecker.HasMatchingPair(context.Obstacles, (first, second) => 
         HasOverlap(context.Template, first, second)) == false;
     }
 

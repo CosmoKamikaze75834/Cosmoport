@@ -9,10 +9,10 @@ public class ShipGenerator
 
     private readonly LevelObjectCatalog _objectCatalog;
     private readonly PlacementPointSelector _pointSelector;
-    private readonly RandomPrefabSelector _prefabSelector;
+    private readonly RandomElementSelector _prefabSelector;
     private readonly SpawnRotationGenerator _rotationGenerator;
 
-    public ShipGenerator(LevelObjectCatalog objectCatalog, PlacementPointSelector pointSelector, RandomPrefabSelector prefabSelector, SpawnRotationGenerator rotationGenerator)
+    public ShipGenerator(LevelObjectCatalog objectCatalog, PlacementPointSelector pointSelector, RandomElementSelector prefabSelector, SpawnRotationGenerator rotationGenerator)
     {
         _objectCatalog = objectCatalog;
         _pointSelector = pointSelector;
@@ -37,7 +37,7 @@ public class ShipGenerator
 
             Vector3 position = template.transform.InverseTransformPoint(spawnPoint.position);
 
-            Quaternion rotation = _rotationGenerator.Generate(template, prefab.transform.rotation);
+            Quaternion rotation = _rotationGenerator.Generate(template.transform.rotation, prefab.transform.rotation);
 
             spawnData.Add(new ShipSpawnData(prefab, position, rotation));
         }

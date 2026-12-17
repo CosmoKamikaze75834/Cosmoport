@@ -1,8 +1,7 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BoxColliderGeometryCalculator : MonoBehaviour
+public class BoxColliderGeometryCalculator
 {
     private const float HalfSizeMultiplier = 0.5f;
 
@@ -17,6 +16,50 @@ public class BoxColliderGeometryCalculator : MonoBehaviour
         Vector3 scaledHalfSize = CalculateScaledHalfSize(collider);
 
         return new BoxColliderGeometry(center, colliderRotation, scaledHalfSize);
+    }
+
+    public bool TryCalculateLandingPadGeometries(LevelGenerationContext context, out List<BoxColliderGeometry> geometries)
+    {
+        geometries = new List<BoxColliderGeometry>();
+
+        foreach (LandingPadSpawnData landingPad in context.LandingPads)
+        {
+            if (TryCalculateLandingPadGeometry(context.Template, landingPad, out BoxColliderGeometry geometry) == false)
+                return false;
+
+            geometries.Add(geometry);
+        }
+
+        return true;
+    }
+
+    public List<BoxColliderGeometry> CalculateObstacleGeometries(LevelGenerationContext context)
+    {
+        List<BoxColliderGeometry> geometries = new List<BoxColliderGeometry>();
+
+        foreach (ObstacleSpawnData obstacle in context.Obstacles)
+        {
+            BoxColliderGeometry geometry = Calculate(context.Template, obstacle.Prefab.Collider, obstacle.Prefab.transform, obstacle.Position, obstacle.Rotation);
+
+            geometries.Add(geometry);
+        }
+
+        return geometries;
+    }
+
+    private bool TryCalculateLandingPadGeometry(LevelTemplate template, LandingPadSpawnData landingPad, out BoxColliderGeometry geometry)
+    {
+        geometry = null;
+
+        if (landingPad.Prefab.LandingArea.TryGetComponent(out BoxCollider collider) == false)
+            return false;
+
+        Transform prefabTransform = landingPad.Prefab.transform;
+        Quaternion rotation = Quaternion.Inverse(template.transform.rotation) * prefabTransform.rotation;
+
+        geometry = Calculate(template, collider, prefabTransform, landingPad.Position, rotation);
+
+        return true;
     }
 
     private Vector3 CalculateCenter(BoxCollider collider, Transform prefabTransform, Vector3 worldPosition, Quaternion rotationOffset)

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ShipCollisionCenterCalculator : MonoBehaviour
+public class ShipCollisionCenterCalculator
 {
     public Vector3 Calculate(LevelTemplate template, ShipSpawnData ship)
     {

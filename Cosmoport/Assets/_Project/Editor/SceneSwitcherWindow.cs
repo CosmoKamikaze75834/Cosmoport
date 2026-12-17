@@ -1,8 +1,8 @@
 using System.IO;
 using System.Linq;
 using UnityEditor;
-using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEditor.SceneManagement;
 using UnityEngine.SceneManagement;
 
 public class SceneSwitcherWindow : EditorWindow
@@ -45,9 +45,7 @@ public class SceneSwitcherWindow : EditorWindow
 
     private void RefreshScenes()
     {
-        _scenePaths = EditorBuildSettings.scenes
-            .Select(scene => scene.path)
-            .ToArray();
+        _scenePaths = EditorBuildSettings.scenes.Select(scene => scene.path).ToArray();
 
         Repaint();
     }
@@ -69,7 +67,7 @@ public class SceneSwitcherWindow : EditorWindow
 
     private void OpenScene(string scenePath)
     {
-        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+        if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo() == false)
             return;
 
         EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);

@@ -3,9 +3,9 @@ using UnityEngine;
 public class ShipOverlapValidator: IObjectOverlapValidator
 {
     private readonly ShipCollisionCenterCalculator _centerCalculator;
-    private readonly ObjectPairOverlapChecker _pairOverlapChecker;
+    private readonly ObjectPairChecker _pairOverlapChecker;
 
-    public ShipOverlapValidator(ShipCollisionCenterCalculator centerCalculator, ObjectPairOverlapChecker pairOverlapChecker)
+    public ShipOverlapValidator(ShipCollisionCenterCalculator centerCalculator, ObjectPairChecker pairOverlapChecker)
     {
         _centerCalculator = centerCalculator;
         _pairOverlapChecker = pairOverlapChecker;
@@ -13,7 +13,7 @@ public class ShipOverlapValidator: IObjectOverlapValidator
 
     public bool Validate(LevelGenerationContext context)
     {
-        return _pairOverlapChecker.HasOverlap(context.Ships, (first, second) => 
+        return _pairOverlapChecker.HasMatchingPair(context.Ships, (first, second) => 
         HasOverlap(context.Template, first, second)) == false;
     }
 

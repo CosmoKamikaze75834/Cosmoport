@@ -8,9 +8,9 @@ public class LandingPadGenerator
 
     private readonly LevelObjectCatalog _objectCatalog;
     private readonly PlacementPointSelector _pointSelector;
-    private readonly RandomPrefabSelector _prefabSelector;
+    private readonly RandomElementSelector _prefabSelector;
 
-    public LandingPadGenerator(LevelObjectCatalog objectCatalog, PlacementPointSelector pointSelector, RandomPrefabSelector prefabSelector)
+    public LandingPadGenerator(LevelObjectCatalog objectCatalog, PlacementPointSelector pointSelector, RandomElementSelector prefabSelector)
     {
         _objectCatalog = objectCatalog;
         _pointSelector = pointSelector;

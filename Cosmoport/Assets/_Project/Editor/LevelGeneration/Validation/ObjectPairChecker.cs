@@ -1,18 +1,18 @@
 using System;
 using System.Collections.Generic;
 
-public class ObjectPairOverlapChecker
+public class ObjectPairChecker
 {
     private const int FirstIndex = 0;
     private const int NextIndexOffset = 1;
 
-    public bool HasOverlap<T>(IReadOnlyList<T> objects, Func<T, T, bool> overlapCheck)
+    public bool HasMatchingPair<T>(IReadOnlyList<T> objects, Func<T, T, bool> predicate)
     {
         for (int i = FirstIndex; i < objects.Count; i++)
         {
             for (int j = i + NextIndexOffset; j < objects.Count; j++)
             {
-                if (overlapCheck(objects[i], objects[j]))
+                if (predicate(objects[i], objects[j]))
                     return true;
             }
         }
@@ -20,13 +20,13 @@ public class ObjectPairOverlapChecker
         return false;
     }
 
-    public bool HasOverlap<TFirst, TSecond>(IReadOnlyList<TFirst> firstObjects, IReadOnlyList<TSecond> secondObjects, Func<TFirst, TSecond, bool> overlapCheck)
+    public bool HasMatchingPair<TFirst, TSecond>(IReadOnlyList<TFirst> firstObjects, IReadOnlyList<TSecond> secondObjects, Func<TFirst, TSecond, bool> predicate)
     {
         foreach (TFirst first in firstObjects)
         {
             foreach (TSecond second in secondObjects)
             {
-                if (overlapCheck(first, second))
+                if (predicate(first, second))
                     return true;
             }
         }
