@@ -1,12 +1,12 @@
-using UnityEngine;
-
 public class LandingPadBoundsValidator : ILevelBoundsValidator
 {
     private readonly BoxBoundsValidator _boxBoundsValidator;
+    private readonly BoxColliderGeometryCalculator _boxGeometryCalculator;
 
-    public LandingPadBoundsValidator(BoxBoundsValidator boxBoundsValidator)
+    public LandingPadBoundsValidator(BoxBoundsValidator boxBoundsValidator, BoxColliderGeometryCalculator boxGeometryCalculator)
     {
         _boxBoundsValidator = boxBoundsValidator;
+        _boxGeometryCalculator = boxGeometryCalculator;
     }
 
     public bool Validate(LevelGenerationContext context)
@@ -20,15 +20,11 @@ public class LandingPadBoundsValidator : ILevelBoundsValidator
         return true;
     }
 
-    public bool ValidateLandingPad(LevelTemplate template, LandingPadSpawnData landingPad)
+    private bool ValidateLandingPad(LevelTemplate template, LandingPadSpawnData landingPad)
     {
-        Transform prefabTransform = landingPad.Prefab.transform;
-
-        if (landingPad.Prefab.LandingArea.TryGetComponent(out BoxCollider collider) == false)
+        if (_boxGeometryCalculator.TryCalculateLandingPadGeometry(template, landingPad, out BoxColliderGeometry geometry) == false)
             return false;
 
-        Quaternion rotation = Quaternion.Inverse(template.transform.rotation) * prefabTransform.rotation;
-
-        return _boxBoundsValidator.Validate(template, collider, prefabTransform, landingPad.Position, rotation);
+        return _boxBoundsValidator.Validate(template.MapBounds, geometry);
     }
 }

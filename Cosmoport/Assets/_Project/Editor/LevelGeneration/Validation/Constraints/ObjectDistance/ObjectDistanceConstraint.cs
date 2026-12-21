@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 
+//координирет две проверки минимального расстояния
 public class ObjectDistanceConstraint : ILevelGenerationConstraint
 {
     private readonly IReadOnlyList<IObjectDistanceValidator> _validators;
