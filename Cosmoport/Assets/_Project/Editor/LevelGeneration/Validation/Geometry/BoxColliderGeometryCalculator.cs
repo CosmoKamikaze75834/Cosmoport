@@ -54,10 +54,7 @@ public class BoxColliderGeometryCalculator
         if (landingPad.Prefab.LandingArea.TryGetComponent(out BoxCollider collider) == false)
             return false;
 
-        Transform prefabTransform = landingPad.Prefab.transform;
-        Quaternion rotation = Quaternion.Inverse(template.transform.rotation) * prefabTransform.rotation;
-
-        geometry = Calculate(template, collider, prefabTransform, landingPad.Position, rotation);
+        geometry = Calculate(template, collider, landingPad.Prefab.transform, landingPad.Position, landingPad.Rotation);
 
         return true;
     }

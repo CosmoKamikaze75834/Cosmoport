@@ -1,12 +1,9 @@
 using System;
 using UnityEngine;
 
-//он должен получать настройки из LevelGenerationConfig и
-//определять конкретные значения для текущей попытки генерации.
 public class LevelGenerationParametersSelector
 {
     private const int FirstLevelIndex = 0;
-    private const int LevelNotFoundIndex = -1;
     private const int SingleLevelCount = 1;
     private const int LastIndexOffset = 1;
     private const float MinProgressionFactor = 0f;
@@ -18,25 +15,19 @@ public class LevelGenerationParametersSelector
         _objectCountCalculator = objectCountCalculator;
     }
 
-    public LevelGenerationParameters Select(LevelGenerationConfig config, int levelNumber)
+    public LevelGenerationParameters SelectByIndex(LevelGenerationConfig config, int levelIndex)
     {
-        int levelIndex = GetLevelIndex(config, levelNumber);
         float progressionFactor = GetProgressionFactor(config, levelIndex);
-        int shipCount = SelectShipCount(config, progressionFactor);
-        int obstacleCount = SelectObstacleCount(config, progressionFactor);
+        int shipCount = _objectCountCalculator.CalculateObjectCount(config.ShipCountRange, progressionFactor);
+        int obstacleCount = _objectCountCalculator.CalculateObjectCount(config.ObstacleCountRange, progressionFactor);
 
         return new LevelGenerationParameters(shipCount, obstacleCount, config.HasTimeLimit, config.TimeLimit);
     }
 
-    private int GetLevelIndex(LevelGenerationConfig config, int levelNumber)
+    public int GetMaximumCount(LevelGenerationConfig config, int levelIndex, Vector2Int countRange)
     {
-        for (int i = FirstLevelIndex; i < config.LevelNumbers.Count; i++)
-        {
-            if (config.LevelNumbers[i] == levelNumber)
-                return i;
-        }
-
-        return LevelNotFoundIndex;
+        float progressionFactor = GetProgressionFactor(config, levelIndex);
+        return _objectCountCalculator.CalculateMaximumCount(countRange, progressionFactor);
     }
 
     private float GetProgressionFactor(LevelGenerationConfig config, int levelIndex)
@@ -48,15 +39,5 @@ public class LevelGenerationParametersSelector
             return MinProgressionFactor;
 
         return Mathf.InverseLerp(FirstLevelIndex, config.LevelNumbers.Count - LastIndexOffset, levelIndex);
-    }
-
-    private int SelectShipCount(LevelGenerationConfig config, float progressionFactor)
-    {
-        return _objectCountCalculator.CalculateObjectCount(config.ShipCountRange, progressionFactor);
-    }
-
-    private int SelectObstacleCount(LevelGenerationConfig config, float progressionFactor)
-    {
-        return _objectCountCalculator.CalculateObjectCount(config.ObstacleCountRange, progressionFactor);
     }
 }

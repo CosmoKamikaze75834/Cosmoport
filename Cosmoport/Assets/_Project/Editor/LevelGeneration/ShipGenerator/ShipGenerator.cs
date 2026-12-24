@@ -1,28 +1,29 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 public class ShipGenerator
 {
     private const float PositionTolerance = 0.001f;
 
     private readonly LevelObjectCatalog _objectCatalog;
+    private readonly LevelTemplatePointCache _pointCache;
     private readonly PlacementPointSelector _pointSelector;
     private readonly RandomElementSelector _prefabSelector;
-    private readonly SpawnRotationGenerator _rotationGenerator;
+    private readonly SpawnTransformCalculator _transformCalculator;
 
-    public ShipGenerator(LevelObjectCatalog objectCatalog, PlacementPointSelector pointSelector, RandomElementSelector prefabSelector, SpawnRotationGenerator rotationGenerator)
+    public ShipGenerator(LevelObjectCatalog objectCatalog, LevelTemplatePointCache pointCache, PlacementPointSelector pointSelector, RandomElementSelector prefabSelector, SpawnTransformCalculator transformCalculator)
     {
         _objectCatalog = objectCatalog;
+        _pointCache = pointCache;
         _pointSelector = pointSelector;
         _prefabSelector = prefabSelector;
-        _rotationGenerator = rotationGenerator;
+        _transformCalculator = transformCalculator;
     }
 
     public List<ShipSpawnData> Generate(LevelTemplate template, IReadOnlyList<LandingPadSpawnData> landingPads)
     {
-        List<Transform> remainingPoints = new List<Transform>(template.ShipSpawnPoints);
+        List<Transform> remainingPoints = new List<Transform>(_pointCache.GetPoints(template).ShipSpawnPoints);
         List<ShipSpawnData> spawnData = new List<ShipSpawnData>();
 
         foreach (LandingPadSpawnData landingPad in landingPads)
@@ -35,9 +36,9 @@ public class ShipGenerator
 
             remainingPoints.Remove(spawnPoint);
 
-            Vector3 position = template.transform.InverseTransformPoint(spawnPoint.position);
+            Vector3 position = _transformCalculator.CalculateLocalPosition(template.transform, spawnPoint.position);
 
-            Quaternion rotation = _rotationGenerator.Generate(template.transform.rotation, prefab.transform.rotation);
+            Quaternion rotation = _transformCalculator.CalculateRandomLocalRotation(template.transform, prefab.transform.rotation);
 
             spawnData.Add(new ShipSpawnData(prefab, position, rotation));
         }
@@ -75,7 +76,7 @@ public class ShipGenerator
 
         foreach (Transform point in remainingPoints)
         {
-            Vector3 position = template.transform.InverseTransformPoint(point.position);
+            Vector3 position = _transformCalculator.CalculateLocalPosition(template.transform, point.position);
 
             if (IsMatchingPadPosition(position, shipType, landingPads) == false)
                 validPoints.Add(point);

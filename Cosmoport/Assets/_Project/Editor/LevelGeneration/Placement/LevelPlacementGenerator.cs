@@ -4,13 +4,15 @@ using System.Collections.Generic;
 public class LevelPlacementGenerator
 {
     private readonly LevelGenerationPreparer _preparer;
+    private readonly LevelTemplatePointCache _pointCache;
     private readonly LandingPadGenerator _landingPadGenerator;
     private readonly ShipGenerator _shipGenerator;
     private readonly ObstacleGenerator _obstacleGenerator;
 
-    public LevelPlacementGenerator(LevelGenerationPreparer preparer, LandingPadGenerator landingPadGenerator, ShipGenerator shipGenerator, ObstacleGenerator obstacleGenerator)
+    public LevelPlacementGenerator(LevelGenerationPreparer preparer, LevelTemplatePointCache pointCache, LandingPadGenerator landingPadGenerator, ShipGenerator shipGenerator, ObstacleGenerator obstacleGenerator)
     {
         _preparer = preparer;
+        _pointCache = pointCache;
         _landingPadGenerator = landingPadGenerator;
         _shipGenerator = shipGenerator;
         _obstacleGenerator = obstacleGenerator;
@@ -29,7 +31,12 @@ public class LevelPlacementGenerator
 
         List<ObstacleSpawnData> obstacles = _obstacleGenerator.Generate(template, preparation.Parameters.ObstacleCount);
 
-        return new LevelGenerationContext(template, ships, landingPads, obstacles);
+        return new LevelGenerationContext(preparation, ships, landingPads, obstacles);
+    }
+
+    public void ClearPointCache()
+    {
+        _pointCache.Clear();
     }
 
     private LevelGenerationPreparationResult PrepareLevel(int levelNumber)

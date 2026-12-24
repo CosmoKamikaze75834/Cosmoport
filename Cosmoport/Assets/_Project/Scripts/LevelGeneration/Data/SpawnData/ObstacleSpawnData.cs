@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 [Serializable]
-public struct ObstacleSpawnData
+public struct ObstacleSpawnData : ISpawnData<Obstacle>
 {
     [SerializeField] private Obstacle _prefab;
     [SerializeField] private Vector3 _position;

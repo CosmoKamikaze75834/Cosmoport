@@ -10,15 +10,16 @@ public class LevelPlacementGeneratorFactory
         LevelGenerationParametersSelector parametersSelector = new LevelGenerationParametersSelector(new LevelObjectCountCalculator());
         LevelGenerationPreparer preparer = new LevelGenerationPreparer(configs, parametersSelector);
 
+        LevelTemplatePointCache pointCache = new LevelTemplatePointCache();
         RandomElementSelector prefabSelector = new RandomElementSelector();
         PlacementPointSelector pointSelector = new PlacementPointSelector(prefabSelector);
-        SpawnRotationGenerator rotationGenerator = new SpawnRotationGenerator();
+        SpawnTransformCalculator transformCalculator = new SpawnTransformCalculator(new SpawnRotationGenerator());
 
-        LandingPadGenerator landingPadGenerator = new LandingPadGenerator(catalog, pointSelector, prefabSelector);
-        ShipGenerator shipGenerator = new ShipGenerator(catalog, pointSelector, prefabSelector, rotationGenerator);
-        ObstacleGenerator obstacleGenerator = new ObstacleGenerator(catalog, pointSelector, prefabSelector, rotationGenerator);
+        LandingPadGenerator landingPadGenerator = new LandingPadGenerator(catalog, pointCache, pointSelector, prefabSelector, transformCalculator);
+        ShipGenerator shipGenerator = new ShipGenerator(catalog, pointCache, pointSelector, prefabSelector, transformCalculator);
+        ObstacleGenerator obstacleGenerator = new ObstacleGenerator(catalog, pointCache, pointSelector, prefabSelector, transformCalculator);
 
-        return new LevelPlacementGenerator(preparer, landingPadGenerator, shipGenerator, obstacleGenerator);
+        return new LevelPlacementGenerator(preparer, pointCache, landingPadGenerator, shipGenerator, obstacleGenerator);
     }
 
     private void ValidateArguments(IReadOnlyList<LevelGenerationConfig> configs, LevelObjectCatalog catalog)

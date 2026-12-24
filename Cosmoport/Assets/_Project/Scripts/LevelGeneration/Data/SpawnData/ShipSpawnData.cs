@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 [Serializable]
-public struct ShipSpawnData
+public struct ShipSpawnData : ISpawnData<Ship>
 {
     [SerializeField] private Ship _prefab;
     [SerializeField] private Vector3 _position;

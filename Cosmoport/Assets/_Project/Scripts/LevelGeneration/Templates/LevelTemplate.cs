@@ -13,19 +13,20 @@ public class LevelTemplate : MonoBehaviour
     public MapBounds MapBounds => _mapBounds;
     public SpriteRenderer Map => _map;
 
+    public int? LandingPadPointCount => _landingPadPointsRoot == null ? (int?)null : _landingPadPointsRoot.childCount;
+    public int? ShipSpawnPointCount => _shipSpawnPointsRoot == null ? (int?)null : _shipSpawnPointsRoot.childCount;
+    public int? ObstaclePointCount => _obstaclePointsRoot == null ? (int?)null : _obstaclePointsRoot.childCount;
+
     public IReadOnlyList<Transform> LandingPadPoints => GetChildPoints(_landingPadPointsRoot);
     public IReadOnlyList<Transform> ShipSpawnPoints => GetChildPoints(_shipSpawnPointsRoot);
     public IReadOnlyList<Transform> ObstaclePoints => GetChildPoints(_obstaclePointsRoot);
 
-    private List<Transform> GetChildPoints(Transform parent)
+    private IReadOnlyList<Transform> GetChildPoints(Transform parent)
     {
-        List<Transform> points = new List<Transform>();
+        Transform[] points = new Transform[parent.childCount];
 
-        for (int i = 0; i < parent.childCount; i++)
-        {
-            Transform child = parent.GetChild(i);
-            points.Add(child);
-        }
+        for (int i = 0; i < points.Length; i++)
+            points[i] = parent.GetChild(i);
 
         return points;
     }

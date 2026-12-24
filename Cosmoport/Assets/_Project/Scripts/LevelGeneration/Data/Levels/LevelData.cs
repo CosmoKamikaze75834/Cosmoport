@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+[CreateAssetMenu(menuName = "Level Generation/Level Data", fileName = "LevelData")]
 public class LevelData : ScriptableObject
 {
     [SerializeField] private int _levelNumber;

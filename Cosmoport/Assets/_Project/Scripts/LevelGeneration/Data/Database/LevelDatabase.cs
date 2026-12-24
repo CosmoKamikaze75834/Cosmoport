@@ -8,20 +8,11 @@ public class LevelDatabase : ScriptableObject
     [SerializeField] private List<LevelData> _levels = new List<LevelData>();
 
     public int LevelCount => _levels.Count;
+    public IReadOnlyList<LevelData> Levels => _levels.AsReadOnly();
 
-    public bool TryGetLevel(int levelNumber, out LevelData levelData)
+    public bool RemoveLevel(LevelData levelData)
     {
-        foreach (LevelData level in _levels)
-        {
-            if (level != null && level.LevelNumber == levelNumber)
-            {
-                levelData = level;
-                return true;
-            }
-        }
-
-        levelData = null;
-        return false;
+        return _levels.Remove(levelData);
     }
 
     public bool AddLevel(LevelData levelData)
@@ -29,7 +20,7 @@ public class LevelDatabase : ScriptableObject
         if (levelData == null)
             return false;
 
-        if (TryGetLevel(levelData.LevelNumber, out _))
+        if (_levels.Exists(level => level != null && level.LevelNumber == levelData.LevelNumber))
             return false;
 
         _levels.Add(levelData);

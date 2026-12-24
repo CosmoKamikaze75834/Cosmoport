@@ -1,4 +1,3 @@
-//хранить конкретные параметры текущей попытки генерации
 public class LevelGenerationParameters
 {
     public int ShipCount { get; }

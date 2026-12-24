@@ -8,17 +8,26 @@ public class LevelGenerationDiagnosticRunner
     private const int FirstAttemptNumber = 1;
 
     private readonly LevelPlacementGenerator _placementGenerator;
+    private readonly IReadOnlyList<LevelGenerationConfig> _configs;
+    private readonly LevelGenerationConfigValidator _configValidator;
     private readonly Action<LevelGenerationAttempt> _processAttempt;
 
-    public LevelGenerationDiagnosticRunner(LevelPlacementGenerator placementGenerator, Action<LevelGenerationAttempt> processAttempt)
+    public LevelGenerationDiagnosticRunner(LevelPlacementGenerator placementGenerator, IReadOnlyList<LevelGenerationConfig> configs, LevelGenerationConfigValidator configValidator, Action<LevelGenerationAttempt> processAttempt)
     {
         _placementGenerator = placementGenerator;
+        _configs = configs;
+        _configValidator = configValidator;
         _processAttempt = processAttempt;
     }
 
-    public void Run(IReadOnlyList<int> levelNumbers, int attemptsPerLevel, int seed)
+    public IReadOnlyList<string> Run(IReadOnlyList<int> levelNumbers, int attemptsPerLevel, int seed)
     {
         ValidateArguments(levelNumbers, attemptsPerLevel);
+
+        IReadOnlyList<string> errors = _configValidator.Validate(_configs, levelNumbers);
+
+        if (errors.Count > 0)
+            return errors;
 
         Random.State previousState = GenerateWithSeed(seed);
 
@@ -37,7 +46,10 @@ public class LevelGenerationDiagnosticRunner
         finally
         {
             RestoreRandomState(previousState);
+            _placementGenerator.ClearPointCache();
         }
+
+        return errors;
     }
 
     private void ValidateArguments(IReadOnlyList<int> levelNumbers, int attemptsPerLevel)

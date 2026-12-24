@@ -11,10 +11,25 @@ public class LevelObjectCountCalculator
     {
         int baseCount = CalculateBaseCount(countRange, progressionFactor);
 
-        if (progressionFactor == MinProgressionFactor || progressionFactor == MaxProgressionFactor)
+        if (!CanDeviate(progressionFactor))
             return baseCount;
 
         return ApplyRandomDeviation(baseCount, countRange);
+    }
+
+    public int CalculateMaximumCount(Vector2Int countRange, float progressionFactor)
+    {
+        int baseCount = CalculateBaseCount(countRange, progressionFactor);
+
+        if (!CanDeviate(progressionFactor) || baseCount >= countRange.y)
+            return baseCount;
+
+        return Mathf.Min(baseCount + MaxCountDeviation, countRange.y);
+    }
+
+    private bool CanDeviate(float progressionFactor)
+    {
+        return progressionFactor != MinProgressionFactor && progressionFactor != MaxProgressionFactor;
     }
 
     private int CalculateBaseCount(Vector2Int countRange, float progressionFactor)
