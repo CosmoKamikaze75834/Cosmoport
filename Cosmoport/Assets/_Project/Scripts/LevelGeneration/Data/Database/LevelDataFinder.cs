@@ -1,8 +1,8 @@
-public class LevelSaveDataFinder
+public class LevelDataFinder
 {
     private readonly LevelDatabase _database;
 
-    public LevelSaveDataFinder(LevelDatabase database)
+    public LevelDataFinder(LevelDatabase database)
     {
         _database = database;
     }

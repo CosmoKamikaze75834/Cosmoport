@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,7 +15,15 @@ public class LevelTemplatePoints
         _template = template;
     }
 
-    public IReadOnlyList<Transform> LandingPadPoints => _landingPadPoints ??= _template.LandingPadPoints;
-    public IReadOnlyList<Transform> ShipSpawnPoints => _shipSpawnPoints ??= _template.ShipSpawnPoints;
-    public IReadOnlyList<Transform> ObstaclePoints => _obstaclePoints ??= _template.ObstaclePoints;
+    public IReadOnlyList<Transform> LandingPadPoints => GetOrCachePoints(ref _landingPadPoints, template => template.LandingPadPoints);
+    public IReadOnlyList<Transform> ShipSpawnPoints => GetOrCachePoints(ref _shipSpawnPoints, template => template.ShipSpawnPoints);
+    public IReadOnlyList<Transform> ObstaclePoints => GetOrCachePoints(ref _obstaclePoints, template => template.ObstaclePoints);
+
+    private IReadOnlyList<Transform> GetOrCachePoints(ref IReadOnlyList<Transform> cachedPoints, Func<LevelTemplate, IReadOnlyList<Transform>> getPoints)
+    {
+        if (cachedPoints == null)
+            cachedPoints = getPoints(_template);
+
+        return cachedPoints;
+    }
 }
