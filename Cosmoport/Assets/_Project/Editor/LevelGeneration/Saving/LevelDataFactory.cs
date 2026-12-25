@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 public class LevelDataFactory
 {
@@ -10,6 +11,7 @@ public class LevelDataFactory
 
         LevelGenerationPreparationResult preparation = context.Preparation;
         LevelGenerationParameters parameters = preparation.Parameters;
+
         LevelData level = ScriptableObject.CreateInstance<LevelData>();
 
         try
@@ -19,7 +21,7 @@ public class LevelDataFactory
         }
         catch
         {
-            UnityEngine.Object.DestroyImmediate(level);
+            Object.DestroyImmediate(level);
             throw;
         }
     }
