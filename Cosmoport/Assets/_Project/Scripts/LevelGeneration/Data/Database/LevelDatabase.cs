@@ -7,7 +7,6 @@ public class LevelDatabase : ScriptableObject
 {
     [SerializeField] private List<LevelData> _levels = new List<LevelData>();
 
-    public int LevelCount => _levels.Count;
     public IReadOnlyList<LevelData> Levels => _levels.AsReadOnly();
 
     public bool RemoveLevel(LevelData levelData)
