@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -13,9 +14,9 @@ public class LevelTemplate : MonoBehaviour
     public MapBounds MapBounds => _mapBounds;
     public SpriteRenderer Map => _map;
 
-    public int? LandingPadPointCount => _landingPadPointsRoot == null ? (int?)null : _landingPadPointsRoot.childCount;
-    public int? ShipSpawnPointCount => _shipSpawnPointsRoot == null ? (int?)null : _shipSpawnPointsRoot.childCount;
-    public int? ObstaclePointCount => _obstaclePointsRoot == null ? (int?)null : _obstaclePointsRoot.childCount;
+    public int? LandingPadPointCount => GetChildPointCount(_landingPadPointsRoot);
+    public int? ShipSpawnPointCount => GetChildPointCount(_shipSpawnPointsRoot);
+    public int? ObstaclePointCount => GetChildPointCount(_obstaclePointsRoot);
 
     public IReadOnlyList<Transform> LandingPadPoints => GetChildPoints(_landingPadPointsRoot);
     public IReadOnlyList<Transform> ShipSpawnPoints => GetChildPoints(_shipSpawnPointsRoot);
@@ -23,11 +24,22 @@ public class LevelTemplate : MonoBehaviour
 
     private IReadOnlyList<Transform> GetChildPoints(Transform parent)
     {
+        if (parent == null)
+            throw new InvalidOperationException("Parent transform is not assigned");
+
         Transform[] points = new Transform[parent.childCount];
 
         for (int i = 0; i < points.Length; i++)
             points[i] = parent.GetChild(i);
 
         return points;
+    }
+
+    private int? GetChildPointCount(Transform parent)
+    {
+        if(parent == null) 
+            return null;
+
+        return parent.childCount;
     }
 }
