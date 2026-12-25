@@ -6,7 +6,7 @@ public class LevelTemplatePointCache
 
     public LevelTemplatePoints GetPoints(LevelTemplate template)
     {
-        if (!_pointsByTemplate.TryGetValue(template, out LevelTemplatePoints points))
+        if (_pointsByTemplate.TryGetValue(template, out LevelTemplatePoints points) == false)
         {
             points = new LevelTemplatePoints(template);
             _pointsByTemplate.Add(template, points);

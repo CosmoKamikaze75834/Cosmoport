@@ -26,7 +26,7 @@ public class LevelGenerationConfigValidator
             return errors;
         }
 
-        HashSet<int> requested = levelNumbers == null ? null : new HashSet<int>(levelNumbers);
+        HashSet<int> requested = _numberValidator.CollectRequestedNumbers(levelNumbers, errors);
         Dictionary<int, string> firstOccurrences = new Dictionary<int, string>();
 
         for (int i = 0; i < configs.Count; i++)
